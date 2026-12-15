@@ -1,14 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 150" width="620" height="150">
+  <defs>
+    <radialGradient id="fld" cx="42%" cy="38%" r="72%">
+      <stop offset="0" stop-color="#f5f8fc"/>
+      <stop offset="1" stop-color="#dce6f2"/>
+    </radialGradient>
+    <linearGradient id="hex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d97b6"/>
+      <stop offset="1" stop-color="#3f5878"/>
+    </linearGradient>
+  </defs>
   <g transform="translate(12,12)">
-    <circle cx="63" cy="63" r="58" fill="none" stroke="#2563eb" stroke-width="5"/>
-    <polygon points="63,24 94.6,42.5 94.6,83.5 63,102 31.4,83.5 31.4,42.5" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round"/>
-    <g stroke="#2563eb" stroke-width="2.2" fill="none">
+    <circle cx="63" cy="63" r="58" fill="url(#fld)" stroke="#3f5a7d" stroke-width="4.5"/>
+    <polygon points="63,24 94.6,42.5 94.6,83.5 63,102 31.4,83.5 31.4,42.5" fill="url(#hex)" stroke="#3f5a7d" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#e6eef7" stroke-width="1.8" fill="none">
       <line x1="63" y1="24" x2="63" y2="63"/><line x1="94.6" y1="42.5" x2="63" y2="63"/>
       <line x1="94.6" y1="83.5" x2="63" y2="63"/><line x1="63" y1="102" x2="63" y2="63"/>
       <line x1="31.4" y1="83.5" x2="63" y2="63"/><line x1="31.4" y1="42.5" x2="63" y2="63"/>
     </g>
-    <circle cx="63" cy="63" r="13" fill="#38bdf8"/>
+    <circle cx="63" cy="63" r="12" fill="#b7cde3"/>
   </g>
-  <text x="160" y="76" font-family="Lato, Arial, sans-serif" font-size="50" font-weight="900" fill="#0f172a" letter-spacing="-1">XYZ<tspan baseline-shift="super" font-size="26" fill="#2563eb">2</tspan>-Lab</text>
-  <text x="162" y="104" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="700" fill="#64748b" letter-spacing="3.2">BEIJING JIAOTONG UNIVERSITY</text>
+  <text x="160" y="76" font-family="Lato, Arial, sans-serif" font-size="50" font-weight="900" fill="#25334a" letter-spacing="-1">XYZ<tspan baseline-shift="super" font-size="26" fill="#3f5a7d">2</tspan>-Lab</text>
+  <text x="162" y="104" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="700" fill="#74849a" letter-spacing="3.2">BEIJING JIAOTONG UNIVERSITY</text>
 </svg>

@@ -18,6 +18,13 @@
       --text-muted: #64748b;
       --text-strong: #0f172a;
       --line: #e2e8f0;
+      --lm-stroke: #3f5a7d;
+      --lm-field-1: #f5f8fc;
+      --lm-field-2: #dce6f2;
+      --lm-hex-1: #7d97b6;
+      --lm-hex-2: #3f5878;
+      --lm-spoke: #e6eef7;
+      --lm-core: #b7cde3;
       --accent: #2563eb;
       --accent-dark: #1d4ed8;
       --accent-soft: #eff6ff;
@@ -35,6 +42,13 @@
       --text-muted: #94a3b8;
       --text-strong: #f1f5f9;
       --line: #26364f;
+      --lm-stroke: #93b0d0;
+      --lm-field-1: #2b3f5c;
+      --lm-field-2: #1b2b42;
+      --lm-hex-1: #7d9dc0;
+      --lm-hex-2: #46618a;
+      --lm-spoke: #cddcec;
+      --lm-core: #a9c4e0;
       --accent: #60a5fa;
       --accent-dark: #93c5fd;
       --accent-soft: #172a45;
@@ -70,8 +84,6 @@
     .brand { display: flex; align-items: center; gap: 12px; color: var(--text-strong); }
     .brand:hover { color: var(--text-strong); }
     .brand-mark { width: 40px; height: 40px; flex: none; overflow: visible; }
-    .brand-mark .bm-ring, .brand-mark .bm-blade, .brand-mark .bm-spoke { fill: none; stroke: var(--accent); }
-    .brand-mark .bm-core { fill: #38bdf8; }
     .brand-text { line-height: 1.15; }
     .brand-name { font-size: 19px; font-weight: 900; letter-spacing: .3px; }
     .brand-sub { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); }
@@ -332,14 +344,24 @@
     <div class="nav-inner">
       <a class="brand" href="index.html" aria-label="XYZ squared Lab home">
         <svg class="brand-mark" viewBox="0 0 120 120" role="img" aria-label="XYZ squared Lab logo">
-          <circle class="bm-ring" cx="60" cy="60" r="54" stroke-width="5"/>
-          <polygon class="bm-blade" points="60,20 94.6,40 94.6,80 60,100 25.4,80 25.4,40" stroke-width="3.5" stroke-linejoin="round"/>
-          <g class="bm-spoke" stroke-width="2.2">
+          <defs>
+            <radialGradient id="lmFld" cx="42%" cy="38%" r="72%">
+              <stop offset="0" stop-color="var(--lm-field-1)"/>
+              <stop offset="1" stop-color="var(--lm-field-2)"/>
+            </radialGradient>
+            <linearGradient id="lmHex" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--lm-hex-1)"/>
+              <stop offset="1" stop-color="var(--lm-hex-2)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#lmFld)" stroke="var(--lm-stroke)" stroke-width="4.5"/>
+          <polygon points="60,20 94.6,40 94.6,80 60,100 25.4,80 25.4,40" fill="url(#lmHex)" stroke="var(--lm-stroke)" stroke-width="2.2" stroke-linejoin="round"/>
+          <g stroke="var(--lm-spoke)" stroke-width="1.8" fill="none">
             <line x1="60" y1="20" x2="60" y2="60"/><line x1="94.6" y1="40" x2="60" y2="60"/>
             <line x1="94.6" y1="80" x2="60" y2="60"/><line x1="60" y1="100" x2="60" y2="60"/>
             <line x1="25.4" y1="80" x2="60" y2="60"/><line x1="25.4" y1="40" x2="60" y2="60"/>
           </g>
-          <circle class="bm-core" cx="60" cy="60" r="12"/>
+          <circle cx="60" cy="60" r="12" fill="var(--lm-core)"/>
         </svg>
         <span class="brand-text">
           <span class="brand-name">XYZ&sup2;-Lab</span>
