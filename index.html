@@ -122,13 +122,13 @@
       background-size: 46px 46px;
       mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
     }
-    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.35fr .65fr; gap: 40px; align-items: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 10px; font-size: 12px;
       letter-spacing: 2.4px; text-transform: uppercase; color: #93c5fd; font-weight: 700;
     }
     .eyebrow::before { content: ""; width: 26px; height: 2px; background: #60a5fa; }
-    .hero h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.08; margin: 18px 0 14px; font-weight: 900; letter-spacing: -1.5px; }
+    .hero h1 { font-size: clamp(36px, 4.8vw, 58px); line-height: 1.08; margin: 18px 0 14px; font-weight: 900; letter-spacing: -1.5px; white-space: nowrap; }
     .hero h1 span { background: linear-gradient(90deg, #93c5fd, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero .tagline { font-size: clamp(17px, 2vw, 21px); max-width: 620px; color: #cbd5e1; font-weight: 300; margin: 0 0 26px; }
     .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
@@ -207,7 +207,9 @@
       background: linear-gradient(135deg, #dbeafe, #93c5fd); color: #1e40af;
       display: grid; place-items: center; font-size: 38px; font-weight: 900; letter-spacing: -2px;
       border: 5px solid var(--bg-elevated); box-shadow: 0 0 0 1px var(--line), var(--shadow);
+      position: relative; overflow: hidden;
     }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
     .pi-card h3 { margin: 0; font-size: 22px; color: var(--text-strong); }
     .pi-card .role { color: var(--accent); font-weight: 700; font-size: 14px; margin: 4px 0 16px; }
     .info-list { list-style: none; padding: 0; margin: 0; text-align: left; font-size: 14px; }
@@ -294,6 +296,7 @@
       .nav-links { display: none; }
       .menu-btn { display: grid; }
       .hero-grid, .about-wrap, .contact-wrap { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(36px, 7vw, 56px); }
       .hero-visual { display: none; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
@@ -302,6 +305,7 @@
       .container, .nav-inner { width: calc(100% - 32px); }
       section { padding: 62px 0; }
       .hero { padding: 56px 0 50px; }
+      .hero h1 { font-size: clamp(27px, 7.6vw, 36px); letter-spacing: -1px; }
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
       .pub-item { grid-template-columns: 1fr; gap: 8px; }
       .pub-badge { justify-self: start; padding: 4px 12px; }
@@ -355,7 +359,7 @@
         <div>
           <div class="eyebrow">Computational Photography &amp; Computer Vision</div>
           <h1>Welcome to <span>XYZ&sup2;-Lab</span></h1>
-          <p class="tagline">We build new cameras and new algorithms to see the unseen — from 1,000+ FPS high-dynamic-range video to reflection-free, flicker-free imaging.</p>
+          <p class="tagline">We continuously explore new imaging methods to reveal information about the world that conventional imaging cannot see.</p>
           <div class="hero-tags">
             <span>Spike Vision</span><span>HDR &amp; HFR Imaging</span><span>Image Restoration</span><span>Hybrid Cameras</span>
           </div>
@@ -413,19 +417,19 @@
       </div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="news-date">DEC 2026</div>
-          <h3>Two papers accepted at CVPR 2026</h3>
-          <p>Our work on rapidly rotating SpokeND filters for HDR/HFR video, and on 240 FPS stereo vision from monocular mixed spikes, was accepted to CVPR 2026.</p>
+          <div class="news-date">JUL 2026</div>
+          <h3>ACM Multimedia 2026 paper accepted</h3>
+          <p>Our paper "Fast-Rotating Panoramic HDR Reconstruction from Single-Second Spikes" was accepted to ACM MM 2026. <a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></p>
         </div>
         <div class="timeline-item">
-          <div class="news-date">NOV 2026</div>
-          <h3>ACM Multimedia 2026 paper published</h3>
-          <p>"Fast-Rotating Panoramic HDR Reconstruction from Single-Second Spikes" appears at ACM MM 2026 in Rio de Janeiro. <a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></p>
-        </div>
-        <div class="timeline-item">
-          <div class="news-date">SEP 2026</div>
+          <div class="news-date">JUN 2026</div>
           <h3>ECCV 2026 acceptance</h3>
           <p>"340 FPS Reflection-free Video from Spikes Modulated by a Rapidly Rotating Polarizer" was accepted to ECCV 2026.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="news-date">FEB 2026</div>
+          <h3>Two papers accepted at CVPR 2026</h3>
+          <p>Our work on rapidly rotating SpokeND filters for HDR/HFR video, and on 240 FPS stereo vision from monocular mixed spikes, was accepted to CVPR 2026.</p>
         </div>
         <div class="timeline-item">
           <div class="news-date">JAN 2026</div>
@@ -488,7 +492,7 @@
           <p class="lead">The lab is always looking for curious, self-driven students. If you enjoy building things that see the world differently, we would like to hear from you.</p>
         </div>
         <div class="card pi-card">
-          <div class="avatar">YK</div>
+          <div class="avatar"><span>YK</span><img src="assets/img/yakun-chang.jpg" alt="Yakun Chang" onerror="this.style.display='none'"></div>
           <h3>Yakun Chang</h3>
           <div class="role">Tenured Associate Professor &middot; PI</div>
           <ul class="info-list">
@@ -710,10 +714,8 @@
       <div class="section-head">
         <div class="section-kicker">Team</div>
         <h2>People</h2>
-        <p>A small, focused group with collaborators at Peking University and beyond.</p>
       </div>
       <div class="grid-4">
-        <div class="card person-card"><div class="avatar">YC</div><h3>Yakun Chang</h3><p>Principal Investigator</p></div>
         <div class="card person-card"><div class="avatar">YW</div><h3>Yu Wang</h3><p>PhD Student, 2026</p></div>
         <div class="card person-card"><div class="avatar">SS</div><h3>Shuoxin Shan</h3><p>Master Student, 2024</p></div>
         <div class="card person-card"><div class="avatar">SY</div><h3>Shaoqi Yu</h3><p>Master Student, 2025</p></div>
@@ -721,9 +723,6 @@
         <div class="card person-card"><div class="avatar">WL</div><h3>Wen Li</h3><p>Master Student, 2025</p></div>
         <div class="card person-card"><div class="avatar">HW</div><h3>Haojie Wang</h3><p>Master Student, 2026</p></div>
         <div class="card person-card"><div class="avatar">FZ</div><h3>Fengting Zhang</h3><p>Master Student, 2026</p></div>
-      </div>
-      <div class="group-label">Master Students &middot; 2026 (continued)</div>
-      <div class="grid-4">
         <div class="card person-card"><div class="avatar">ZW</div><h3>Zixiang Wang</h3><p>Master Student, 2026</p></div>
         <div class="card person-card"><div class="avatar">JW</div><h3>Jiebin Wang</h3><p>Master Student, 2026</p></div>
       </div>
