@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="XYZ^2-Lab at Beijing Jiaotong University — research in computational photography, spike vision, HDR/HFR imaging and image restoration.">
+  <title>XYZ&sup2;-Lab | Beijing Jiaotong University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f9fc;
+      --bg-elevated: #ffffff;
+      --text: #1f2937;
+      --text-muted: #64748b;
+      --text-strong: #0f172a;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --hero-1: #0b1f33;
+      --hero-2: #123b5e;
+      --hero-3: #0e2a44;
+    }
+    html.dark {
+      --bg: #0b1220;
+      --bg-soft: #111c2f;
+      --bg-elevated: #152238;
+      --text: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-strong: #f1f5f9;
+      --line: #26364f;
+      --accent: #60a5fa;
+      --accent-dark: #93c5fd;
+      --accent-soft: #172a45;
+      --nav-bg: rgba(11, 18, 32, 0.94);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      --hero-1: #071321;
+      --hero-2: #102e4c;
+      --hero-3: #0a1c31;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .25s ease; }
+    a:hover { color: var(--accent-dark); }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .container { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
+
+    /* ---------- Navigation ---------- */
+    header.navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 76px; display: flex; align-items: center;
+      background: var(--nav-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text-strong); }
+    .brand:hover { color: var(--text-strong); }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px; flex: none;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff; display: grid; place-items: center;
+      font-weight: 900; font-size: 15px; letter-spacing: -.5px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, .28);
+    }
+    .brand-text { line-height: 1.15; }
+    .brand-name { font-size: 19px; font-weight: 900; letter-spacing: .3px; }
+    .brand-sub { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); }
+    .nav-links { display: flex; align-items: center; gap: 30px; margin-left: auto; }
+    .nav-links a {
+      position: relative; color: var(--text); font-size: 15px; font-weight: 700;
+      letter-spacing: .3px; padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: var(--accent); transition: width .3s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; margin-left: 24px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--bg-elevated); color: var(--text); cursor: pointer;
+      display: grid; place-items: center; transition: all .25s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .menu-btn { display: none; }
+    .mobile-menu {
+      display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+      background: var(--bg-elevated); border-bottom: 1px solid var(--line);
+      padding: 14px 24px 22px; box-shadow: var(--shadow);
+    }
+    .mobile-menu a { display: block; padding: 10px 0; color: var(--text); font-weight: 700; border-bottom: 1px solid var(--line); }
+    .mobile-menu a:last-child { border-bottom: none; }
+    html.dark .sun-icon { display: none; }
+    html:not(.dark) .moon-icon { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; margin-top: 76px;
+      background: radial-gradient(circle at 78% 20%, var(--hero-2), transparent 55%),
+                  linear-gradient(120deg, var(--hero-1), var(--hero-3));
+      color: #f8fafc; padding: 78px 0 68px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; opacity: .16;
+      background-image: linear-gradient(rgba(148, 197, 255, .35) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 197, 255, .35) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; font-size: 12px;
+      letter-spacing: 2.4px; text-transform: uppercase; color: #93c5fd; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: #60a5fa; }
+    .hero h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.08; margin: 18px 0 14px; font-weight: 900; letter-spacing: -1.5px; }
+    .hero h1 span { background: linear-gradient(90deg, #93c5fd, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .tagline { font-size: clamp(17px, 2vw, 21px); max-width: 620px; color: #cbd5e1; font-weight: 300; margin: 0 0 26px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
+    .hero-tags span {
+      border: 1px solid rgba(147, 197, 253, .35); color: #dbeafe; border-radius: 999px;
+      padding: 6px 14px; font-size: 12px; letter-spacing: .4px;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
+      border-radius: 8px; font-weight: 700; font-size: 14px; transition: all .25s ease;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; color: #fff; transform: translateY(-2px); }
+    .btn-ghost { border: 1px solid rgba(203, 213, 225, .45); color: #e2e8f0; }
+    .btn-ghost:hover { border-color: #93c5fd; color: #fff; transform: translateY(-2px); }
+    .hero-visual { position: relative; display: grid; place-items: center; }
+    .hero-visual svg { width: 100%; max-width: 420px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.3)); }
+    .float-badge {
+      position: absolute; right: 4%; top: 8%; background: rgba(15, 23, 42, .72);
+      border: 1px solid rgba(147,197,253,.3); border-radius: 12px; padding: 10px 14px;
+      font-size: 12px; color: #dbeafe; backdrop-filter: blur(6px);
+    }
+    .float-badge b { font-size: 18px; color: #fff; display: block; line-height: 1.2; }
+    .stats {
+      position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      margin-top: 56px; border: 1px solid rgba(148, 197, 255, .18); border-radius: 14px; overflow: hidden;
+      background: rgba(148, 197, 255, .12);
+    }
+    .stat { background: rgba(9, 24, 42, .75); padding: 20px 18px; text-align: center; }
+    .stat b { display: block; font-size: 27px; color: #fff; font-weight: 900; }
+    .stat span { font-size: 12px; color: #93c5fd; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 88px 0; }
+    section.soft { background: var(--bg-soft); }
+    .section-head { margin-bottom: 42px; }
+    .section-kicker { color: var(--accent); font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(28px, 3.6vw, 40px); color: var(--text-strong); margin: 8px 0 10px; font-weight: 900; letter-spacing: -.6px; }
+    .section-head p { color: var(--text-muted); max-width: 700px; margin: 0; font-size: 16px; }
+    .lead { font-size: 18px; color: var(--text); }
+    .lead + .lead { margin-top: 16px; }
+
+    /* News timeline */
+    .timeline { position: relative; margin-left: 8px; border-left: 2px solid var(--line); padding-left: 30px; }
+    .timeline-item { position: relative; padding-bottom: 30px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -41px; top: 5px; width: 18px; height: 18px;
+      border-radius: 50%; background: var(--bg); border: 5px solid var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+    .news-date { font-family: "Roboto Mono", monospace; font-size: 12px; color: var(--accent); font-weight: 500; letter-spacing: .5px; }
+    .timeline-item h3 { font-size: 18px; margin: 5px 0 6px; color: var(--text-strong); font-weight: 700; }
+    .timeline-item p { margin: 0; color: var(--text-muted); font-size: 15px; }
+
+    /* Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 16px;
+      padding: 28px; box-shadow: var(--shadow); transition: transform .3s ease, border-color .3s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 18px;
+    }
+    .card-icon svg { width: 24px; height: 24px; }
+    .card h3 { margin: 0 0 10px; color: var(--text-strong); font-size: 19px; font-weight: 700; }
+    .card p { margin: 0; color: var(--text-muted); font-size: 15px; }
+    .about-wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: start; }
+    .pi-card { text-align: center; }
+    .avatar {
+      width: 112px; height: 112px; margin: 0 auto 18px; border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #93c5fd); color: #1e40af;
+      display: grid; place-items: center; font-size: 38px; font-weight: 900; letter-spacing: -2px;
+      border: 5px solid var(--bg-elevated); box-shadow: 0 0 0 1px var(--line), var(--shadow);
+    }
+    .pi-card h3 { margin: 0; font-size: 22px; color: var(--text-strong); }
+    .pi-card .role { color: var(--accent); font-weight: 700; font-size: 14px; margin: 4px 0 16px; }
+    .info-list { list-style: none; padding: 0; margin: 0; text-align: left; font-size: 14px; }
+    .info-list li { padding: 9px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list b { min-width: 62px; color: var(--text-muted); font-weight: 700; }
+
+    /* Publications */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
+    .filter-btn {
+      border: 1px solid var(--line); background: var(--bg-elevated); color: var(--text);
+      padding: 7px 17px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 700;
+      transition: all .25s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pub-year {
+      display: flex; align-items: center; gap: 14px; margin: 34px 0 14px;
+      color: var(--text-strong); font-weight: 900; font-size: 21px;
+    }
+    .pub-year::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .pub-item {
+      display: grid; grid-template-columns: 78px 1fr; gap: 18px;
+      padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg-elevated); margin-bottom: 12px; transition: all .25s ease;
+    }
+    .pub-item:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateX(3px); }
+    .pub-badge {
+      align-self: start; text-align: center; font-family: "Roboto Mono", monospace;
+      font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft);
+      border-radius: 7px; padding: 6px 4px;
+    }
+    .pub-title { font-weight: 700; color: var(--text-strong); font-size: 16px; }
+    .pub-authors { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+    .pub-authors strong { color: var(--text); }
+    .pub-meta { margin-top: 7px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .venue {
+      font-size: 12px; font-weight: 700; letter-spacing: .4px; color: var(--text);
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px;
+    }
+    .pub-links { display: flex; gap: 12px; font-size: 13px; font-weight: 700; }
+    .pub-links a { display: inline-flex; align-items: center; gap: 4px; }
+    .tag-oral { color: #b45309; font-size: 11px; font-weight: 900; letter-spacing: .5px; }
+
+    /* People */
+    .person-card { text-align: center; padding: 24px 16px; }
+    .person-card .avatar { width: 72px; height: 72px; font-size: 24px; border-width: 4px; margin-bottom: 12px; }
+    .person-card h3 { font-size: 16px; margin: 0 0 3px; color: var(--text-strong); }
+    .person-card p { font-size: 13px; color: var(--text-muted); }
+    .group-label { font-size: 13px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin: 34px 0 16px; }
+
+    /* Projects / teaching */
+    .project { display: grid; grid-template-columns: 130px 1fr; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .project:last-child { border-bottom: none; }
+    .project .years { font-family: "Roboto Mono", monospace; font-size: 13px; color: var(--accent); font-weight: 500; padding-top: 4px; }
+    .project h3 { margin: 0 0 4px; font-size: 17px; color: var(--text-strong); }
+    .project p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+    /* Contact */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .contact-card h3 { margin-top: 0; color: var(--text-strong); }
+    .contact-line { display: flex; align-items: flex-start; gap: 13px; margin: 14px 0; font-size: 15px; }
+    .contact-line svg { width: 19px; height: 19px; color: var(--accent); flex: none; margin-top: 4px; }
+    .contact-line span b { display: block; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .cta-box {
+      background: linear-gradient(140deg, var(--hero-2), var(--hero-1)); color: #fff;
+      border-radius: 18px; padding: 34px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .cta-box h3 { margin: 0 0 10px; font-size: 24px; }
+    .cta-box p { color: #bfdbfe; margin: 0 0 22px; }
+    .cta-box .btn-primary { align-self: flex-start; }
+
+    footer { background: #0b1220; color: #94a3b8; padding: 34px 0; font-size: 14px; }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+    .footer-inner strong { color: #f1f5f9; font-size: 17px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: #94a3b8; }
+    .footer-links a:hover { color: #93c5fd; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+      .hero-grid, .about-wrap, .contact-wrap { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container, .nav-inner { width: calc(100% - 32px); }
+      section { padding: 62px 0; }
+      .hero { padding: 56px 0 50px; }
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .pub-item { grid-template-columns: 1fr; gap: 8px; }
+      .pub-badge { justify-self: start; padding: 4px 12px; }
+      .project { grid-template-columns: 1fr; gap: 4px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="XYZ squared Lab home">
+        <span class="brand-mark">XYZ²</span>
+        <span class="brand-text">
+          <span class="brand-name">XYZ&sup2;-Lab</span>
+          <span class="brand-sub">Beijing Jiaotong University</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#people">People</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" title="Menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a><a href="#news">News</a><a href="#research">Research</a>
+    <a href="#publications">Publications</a><a href="#people">People</a>
+    <a href="#teaching">Teaching</a><a href="#contact">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="home" style="padding-top:78px;padding-bottom:0;">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Computational Photography &amp; Computer Vision</div>
+          <h1>Welcome to <span>XYZ&sup2;-Lab</span></h1>
+          <p class="tagline">We build new cameras and new algorithms to see the unseen — from 1,000+ FPS high-dynamic-range video to reflection-free, flicker-free imaging.</p>
+          <div class="hero-tags">
+            <span>Spike Vision</span><span>HDR &amp; HFR Imaging</span><span>Image Restoration</span><span>Hybrid Cameras</span>
+          </div>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#publications">Explore Publications
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">PI Profile</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract illustration of spike streams and HDR imaging">
+            <defs>
+              <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+              <radialGradient id="glow"><stop stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="215" cy="165" r="140" fill="url(#glow)"/>
+            <circle cx="215" cy="165" r="108" fill="none" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="4 8" opacity=".75"/>
+            <circle cx="215" cy="165" r="76" fill="none" stroke="#93c5fd" stroke-width="2" opacity=".75"/>
+            <circle cx="215" cy="165" r="40" fill="#0b1f33" stroke="#7dd3fc" stroke-width="2"/>
+            <circle cx="215" cy="165" r="20" fill="#2563eb" opacity=".85"/>
+            <circle cx="215" cy="165" r="7" fill="#e0f2fe"/>
+            <g stroke="#93c5fd" stroke-width="1" opacity=".55">
+              <path d="M215 57v-24M215 273v24M107 165H83M323 165h24M139 89l-17-17M291 241l17 17M139 241l-17 17M291 89l17-17"/>
+            </g>
+            <g fill="#7dd3fc">
+              <circle cx="96" cy="102" r="3"/><circle cx="118" cy="72" r="2"/><circle cx="80" cy="146" r="2.5"/>
+              <circle cx="334" cy="112" r="3"/><circle cx="356" cy="86" r="2"/><circle cx="370" cy="160" r="2.5"/>
+              <circle cx="120" cy="246" r="2.5"/><circle cx="92" cy="278" r="2"/><circle cx="330" cy="242" r="3"/><circle cx="360" cy="272" r="2"/>
+            </g>
+            <g fill="#bfdbfe" font-family="Roboto Mono, monospace" font-size="11" letter-spacing="2" opacity=".85">
+              <text x="28" y="48">SPIKE STREAM / 20 kHz</text>
+              <text x="243" y="310">HDR  RECONSTRUCTION</text>
+            </g>
+          </svg>
+          <div class="float-badge"><b>20,000 Hz</b>Spike temporal resolution</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>30+</b><span>Publications</span></div>
+        <div class="stat"><b>CVPR / ECCV / ICCV</b><span>Top vision venues</span></div>
+        <div class="stat"><b>4</b><span>Research themes</span></div>
+        <div class="stat"><b>BJTU</b><span>Est. research group</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="soft reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">What's New</div>
+        <h2>Recent News</h2>
+        <p>Updates on accepted papers, new projects and opportunities at XYZ&sup2;-Lab.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="news-date">DEC 2026</div>
+          <h3>Two papers accepted at CVPR 2026</h3>
+          <p>Our work on rapidly rotating SpokeND filters for HDR/HFR video, and on 240 FPS stereo vision from monocular mixed spikes, was accepted to CVPR 2026.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="news-date">NOV 2026</div>
+          <h3>ACM Multimedia 2026 paper published</h3>
+          <p>"Fast-Rotating Panoramic HDR Reconstruction from Single-Second Spikes" appears at ACM MM 2026 in Rio de Janeiro. <a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></p>
+        </div>
+        <div class="timeline-item">
+          <div class="news-date">SEP 2026</div>
+          <h3>ECCV 2026 acceptance</h3>
+          <p>"340 FPS Reflection-free Video from Spikes Modulated by a Rapidly Rotating Polarizer" was accepted to ECCV 2026.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="news-date">JAN 2026</div>
+          <h3>New appointment</h3>
+          <p>Dr. Yakun Chang joined Beijing Jiaotong University as a Tenured Associate Professor at the School of Computer Science and Technology.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="news-date">ONGOING</div>
+          <h3>PhD candidates wanted</h3>
+          <p>We are looking for self-motivated PhD candidates to work on computational photography and spike vision. <a href="#contact">Get in touch</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Research</div>
+        <h2>What We Work On</h2>
+        <p>Our research sits at the intersection of low-level vision and computational cameras. We design novel sensing schemes — often combining spike sensors with conventional cameras — and develop the algorithms that make them useful.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-3h4"/></svg></div>
+          <h3>Spike Vision</h3>
+          <p>Exploiting asynchronous, microsecond-resolution spike streams for high-speed perception, reconstruction and stereo matching.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></div>
+          <h3>HDR &amp; HFR Imaging</h3>
+          <p>High-frame-rate, high-dynamic-range video from hybrid spike-RGB cameras, rolling mixed-bit spikings and rotating optical filters.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 14l5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.5"/></svg></div>
+          <h3>Image Restoration</h3>
+          <p>Reflection removal, rolling-shutter flicker removal, demosaicing and depth estimation from a single image or mixed light.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><path d="M22 2l-6 6"/></svg></div>
+          <h3>Computational Cameras</h3>
+          <p>Co-designing optics and algorithms: rotating polarizers, SpokeND filters, polarization modulation and panoramic camera systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / PI -->
+  <section id="about" class="soft reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">About the Lab</div>
+        <h2>Led by Yakun Chang</h2>
+      </div>
+      <div class="about-wrap">
+        <div>
+          <p class="lead">XYZ&sup2;-Lab is a research group at Beijing Jiaotong University working on low-level computer vision and computational photography. We are based in the School of Computer Science and Technology, with close collaborations with Peking University's Camera Intelligence group and the Beijing Academy of Artificial Intelligence.</p>
+          <p class="lead">Our work has appeared in leading journals and conferences including IJCV, IEEE TIP, IEEE TMM, TCYB, CVPR, ECCV, ICCV and AAAI. We combine rigorous physical imaging models with data-driven methods to push the limits of what cameras can capture.</p>
+          <p class="lead">The lab is always looking for curious, self-driven students. If you enjoy building things that see the world differently, we would like to hear from you.</p>
+        </div>
+        <div class="card pi-card">
+          <div class="avatar">YK</div>
+          <h3>Yakun Chang</h3>
+          <div class="role">Tenured Associate Professor &middot; PI</div>
+          <ul class="info-list">
+            <li><b>Office</b><span>Information Building, Room 618</span></li>
+            <li><b>Address</b><span>No. 3 Shangyuancun, Haidian, Beijing 100044</span></li>
+            <li><b>Phone</b><span class="mono">+86-10-51688616</span></li>
+            <li><b>Email</b><span><a href="mailto:ykchang@bjtu.edu.cn">ykchang@bjtu.edu.cn</a></span></li>
+            <li><b>Profile</b><span><a href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">BJTU faculty page</a></span></li>
+            <li><b>Scholar</b><span><a href="https://scholar.google.com/citations?user=qFW6Vd4AAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Publications</div>
+        <h2>Selected Publications</h2>
+        <p>Selected journal and conference papers. <strong>Yakun Chang</strong> is shown in bold; * denotes corresponding author, # denotes equal contribution.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="2026">2026</button>
+        <button class="filter-btn" data-filter="2025">2025</button>
+        <button class="filter-btn" data-filter="2024">2024</button>
+        <button class="filter-btn" data-filter="2023">2023 &amp; earlier</button>
+      </div>
+
+      <div class="pub-year" data-year="2026">2026</div>
+      <div class="pub-item" data-year="2026">
+        <div class="pub-badge">CVPR</div>
+        <div>
+          <div class="pub-title">HFR and HDR Video from Multi-Attenuated Spikes Using a Rapidly Rotating SpokeND Filter</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>#, Zhaojun Huang#, Siqi Yang, Yeliduosi Xiaokaiti, Shikui Wei, Yao Zhao, Tiejun Huang, Boxin Shi</div>
+          <div class="pub-meta"><span class="venue">CVPR 2026</span><span class="pub-links"><a href="assets/papers/cvpr2026_spokend_hdr_hfr.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2026">
+        <div class="pub-badge">CVPR</div>
+        <div>
+          <div class="pub-title">240 FPS Stereo Vision from Monocular Mixed Spikes</div>
+          <div class="pub-authors">Yeliduosi Xiaokaiti, <strong>Yakun Chang</strong>, Yang Bai, Zhaojun Huang, Peiqi Duan, Boxin Shi</div>
+          <div class="pub-meta"><span class="venue">CVPR 2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2026">
+        <div class="pub-badge">ECCV</div>
+        <div>
+          <div class="pub-title">340 FPS Reflection-free Video from Spikes Modulated by a Rapidly Rotating Polarizer</div>
+          <div class="pub-authors">Lishuai Huang, Yeliduosi Xiaokaiti, Youwei Lyu, Langyue Chang, Boxin Shi, Shikui Wei, Yao Zhao, Meng Jian, Yashen Wang, <strong>Yakun Chang</strong>*</div>
+          <div class="pub-meta"><span class="venue">ECCV 2026</span><span class="pub-links"><a href="assets/papers/eccv2026_340fps_reflection_free.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2026">
+        <div class="pub-badge">ACM MM</div>
+        <div>
+          <div class="pub-title">Fast-Rotating Panoramic HDR Reconstruction from Single-Second Spikes</div>
+          <div class="pub-authors">Yuzhu Tao, <strong>Yakun Chang</strong>*, Shikui Wei, Lang Nie, Qingwen Li, Bo Li, Boxin Shi, Yao Zhao</div>
+          <div class="pub-meta"><span class="venue">ACM Multimedia 2026</span><span class="pub-links"><a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2026">
+        <div class="pub-badge">TMM</div>
+        <div>
+          <div class="pub-title">Glass-Casing-Free 3D Reconstruction</div>
+          <div class="pub-authors">Hao Ke, Bo Li, <strong>Yakun Chang</strong>, Cheng Cheng, Hong Li, Yao Zhao, Shikui Wei</div>
+          <div class="pub-meta"><span class="venue">IEEE TMM 2026</span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2026">
+        <div class="pub-badge">TCSVT</div>
+        <div>
+          <div class="pub-title">Seam-Guided Unsupervised Image Stitching with Parallax-Aware Mask Generation</div>
+          <div class="pub-authors">Yuzhu Tao, Lang Nie, <strong>Yakun Chang</strong>, Bo Li, Qingwen Li, Hong Li, Shikui Wei</div>
+          <div class="pub-meta"><span class="venue">IEEE TCSVT 2026</span></div>
+        </div>
+      </div>
+
+      <div class="pub-year" data-year="2025">2025</div>
+      <div class="pub-item" data-year="2025">
+        <div class="pub-badge">SPL</div>
+        <div>
+          <div class="pub-title">Several Points are all It Takes: Saluting User-Assisted Single Image Reflection Removal</div>
+          <div class="pub-authors">Lingzhi He, <strong>Yakun Chang</strong>, Yao Zhao</div>
+          <div class="pub-meta"><span class="venue">IEEE Signal Processing Letters 2025</span><span class="pub-links"><a href="assets/papers/spl2025_several_points_reflection_removal.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2025">
+        <div class="pub-badge">TMM</div>
+        <div>
+          <div class="pub-title">Rethinking Depth-Guided Reflection Removal</div>
+          <div class="pub-authors">Lingzhi He#, <strong>Yakun Chang</strong>#, Runmin Cong, Hongyu Liu, Shujuan Huang, Renshuai Tao, Yao Zhao</div>
+          <div class="pub-meta"><span class="venue">IEEE TMM 2025</span><span class="pub-links"><a href="assets/papers/tmm2025_rethinking_depth_guided_reflection_removal.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2025">
+        <div class="pub-badge">VCIP</div>
+        <div>
+          <div class="pub-title">Self-supervised Image Flicker Removal for Rolling-shutter Cameras</div>
+          <div class="pub-authors">Shuoxin Shan, Yujia Liu, Renshuai Tao, Yifei Xia, Shikui Wei, Yao Zhao, <strong>Yakun Chang</strong>*</div>
+          <div class="pub-meta"><span class="venue">VCIP 2025</span><span class="pub-links"><a href="assets/papers/vcip2025_self_supervised_flicker_removal.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2025">
+        <div class="pub-badge">TCSVT</div>
+        <div>
+          <div class="pub-title">Unbiased Sample Selection and Label Improvement for Mitigating Noisy Labels in Class-imbalanced Datasets</div>
+          <div class="pub-authors">Yuan Wang, <strong>Yakun Chang</strong>, Ying Qin, Yao Zhao, Shikui Wei</div>
+          <div class="pub-meta"><span class="venue">IEEE TCSVT 2025</span></div>
+        </div>
+      </div>
+
+      <div class="pub-year" data-year="2024">2024</div>
+      <div class="pub-item" data-year="2024">
+        <div class="pub-badge">CVPR</div>
+        <div>
+          <div class="pub-title">Towards HDR and HFR Video from Rolling-Mixed-Bit Spikings</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>#, Yeliduosi Xiaokaiti#, Yujia Liu, Bin Fan, Zhaojun Huang, Tiejun Huang, Boxin Shi</div>
+          <div class="pub-meta"><span class="venue">CVPR 2024</span><span class="pub-links"><a href="assets/papers/cvpr2024_rolling_mixed_bit_spikings.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2024">
+        <div class="pub-badge">ECCV</div>
+        <div>
+          <div class="pub-title">Real-data-driven 2000 FPS Color Video from Mosaicked Chromatic Spikes</div>
+          <div class="pub-authors">Siqi Yang#, Zhaojun Huang#, <strong>Yakun Chang</strong>, Bin Fan, Boxin Shi, Tiejun Huang</div>
+          <div class="pub-meta"><span class="venue">ECCV 2024</span><span class="pub-links"><a href="assets/papers/eccv2024_mosaicked_chromatic_spikes.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2024">
+        <div class="pub-badge">IJCV</div>
+        <div>
+          <div class="pub-title">Light Flickering Guided Reflection Removal</div>
+          <div class="pub-authors">Yuchen Hong#, <strong>Yakun Chang</strong>#, Jinxiu Liang, Lei Ma, Tiejun Huang, Boxin Shi</div>
+          <div class="pub-meta"><span class="venue">IJCV 2024</span><span class="pub-links"><a href="assets/papers/ijcv2024_light_flickering_reflection_removal.pdf" target="_blank">PDF</a><a href="https://link.springer.com/article/10.1007/s11263-024-02073-z" target="_blank" rel="noopener">Link</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2024">
+        <div class="pub-badge">AAAI</div>
+        <div>
+          <div class="pub-title">Colorizing Monochromatic Radiance Fields</div>
+          <div class="pub-authors">Yean Cheng, Renjie Wan, Shuchen Weng, Chengxuan Zhu, <strong>Yakun Chang</strong>, Boxin Shi</div>
+          <div class="pub-meta"><span class="venue">AAAI 2024</span><span class="pub-links"><a href="assets/papers/aaai2024_colorizing_radiance_fields.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2024">
+        <div class="pub-badge">TCSVT</div>
+        <div>
+          <div class="pub-title">Model-Free Rectification via Cascaded Distortion Model and Enhanced Backward Flow Network</div>
+          <div class="pub-authors">Jie Zhao, Shikui Wei, <strong>Yakun Chang</strong>, Tao Ruan, Yao Zhao</div>
+          <div class="pub-meta"><span class="venue">IEEE TCSVT 2024</span></div>
+        </div>
+      </div>
+
+      <div class="pub-year" data-year="2023">2023 &amp; earlier</div>
+      <div class="pub-item" data-year="2023">
+        <div class="pub-badge">CVPR</div>
+        <div>
+          <div class="pub-title">1000 FPS HDR Video with a Spike-RGB Hybrid Camera</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>, Chu Zhou, Yucheng Hong, Liwen Hu, Chao Xu, Tiejun Huang, Boxin Shi</div>
+          <div class="pub-meta"><span class="venue">CVPR 2023</span><span class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Chang_1000_FPS_HDR_Video_With_a_Spike-RGB_Hybrid_Camera_CVPR_2023_paper.html" target="_blank" rel="noopener">Project page</a><a href="assets/papers/cvpr2023_1000fps_hdr_spike_rgb.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2023">
+        <div class="pub-badge">IJCV</div>
+        <div>
+          <div class="pub-title">Siamese Dense Network for Reflection Removal with Flash and No-Flash Image Pairs</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Jun Sun, Fengqiao Wang</div>
+          <div class="pub-meta"><span class="venue">IJCV 2020</span><span class="pub-links"><a href="https://link.springer.com/article/10.1007/s11263-019-01276-z" target="_blank" rel="noopener">Link</a><a href="assets/papers/ijcv2020_siamese_dense_reflection_removal.pdf" target="_blank">PDF</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2023">
+        <div class="pub-badge">TIP</div>
+        <div>
+          <div class="pub-title">Single Image Reflection Removal Using Convolutional Neural Networks</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung</div>
+          <div class="pub-meta"><span class="venue">IEEE TIP 2019</span><span class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/8529204" target="_blank" rel="noopener">Link</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2023">
+        <div class="pub-badge">TCYB</div>
+        <div>
+          <div class="pub-title">Joint Reflection Removal and Depth Estimation from a Single Image</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Jun Sun</div>
+          <div class="pub-meta"><span class="venue">IEEE TCYB 2020</span><span class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/8957259" target="_blank" rel="noopener">Link</a></span></div>
+        </div>
+      </div>
+      <div class="pub-item" data-year="2023">
+        <div class="pub-badge">Neurocomputing</div>
+        <div>
+          <div class="pub-title">FinerPCN: High Fidelity Point Cloud Completion Network Using Pointwise Convolution</div>
+          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Yuanquan Xu</div>
+          <div class="pub-meta"><span class="venue">Neurocomputing 2021</span><span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S0925231221010109" target="_blank" rel="noopener">Link</a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="soft reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Projects</div>
+        <h2>Selected Projects</h2>
+      </div>
+      <div class="project"><div class="years">2026 – 2027</div><div><h3>High-Speed Imaging Project</h3><p>Lead investigator; developing high-speed, high-definition, high-dynamic-range imaging systems and algorithms.</p></div></div>
+      <div class="project"><div class="years">2024 – 2027</div><div><h3>Beijing Jiaotong University Talent Fund</h3><p>Principal investigator; research on computational photography and spike-based video reconstruction.</p></div></div>
+      <div class="project"><div class="years">2022 – 2023</div><div><h3>China Postdoctoral Science Foundation</h3><p>Principal investigator; high-speed color video reconstruction from hybrid spike cameras.</p></div></div>
+      <div class="project"><div class="years">2021 – 2024</div><div><h3>MOST Innovation 2030 Major Project</h3><p>Key contributor; ultra-high-speed pulse-vision algorithms for high-definition imaging chips and systems.</p></div></div>
+    </div>
+  </section>
+
+  <!-- People -->
+  <section id="people" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Team</div>
+        <h2>People</h2>
+        <p>A small, focused group with collaborators at Peking University and beyond.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card person-card"><div class="avatar">YC</div><h3>Yakun Chang</h3><p>Principal Investigator</p></div>
+        <div class="card person-card"><div class="avatar">YW</div><h3>Yu Wang</h3><p>PhD Student, 2026</p></div>
+        <div class="card person-card"><div class="avatar">SS</div><h3>Shuoxin Shan</h3><p>Master Student, 2024</p></div>
+        <div class="card person-card"><div class="avatar">SY</div><h3>Shaoqi Yu</h3><p>Master Student, 2025</p></div>
+        <div class="card person-card"><div class="avatar">LH</div><h3>Lishuai Huang</h3><p>Master Student, 2025</p></div>
+        <div class="card person-card"><div class="avatar">WL</div><h3>Wen Li</h3><p>Master Student, 2025</p></div>
+        <div class="card person-card"><div class="avatar">HW</div><h3>Haojie Wang</h3><p>Master Student, 2026</p></div>
+        <div class="card person-card"><div class="avatar">FZ</div><h3>Fengting Zhang</h3><p>Master Student, 2026</p></div>
+      </div>
+      <div class="group-label">Master Students &middot; 2026 (continued)</div>
+      <div class="grid-4">
+        <div class="card person-card"><div class="avatar">ZW</div><h3>Zixiang Wang</h3><p>Master Student, 2026</p></div>
+        <div class="card person-card"><div class="avatar">JW</div><h3>Jiebin Wang</h3><p>Master Student, 2026</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaching -->
+  <section id="teaching" class="soft reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Teaching</div>
+        <h2>Courses</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Computational Photography</h3><p>Undergraduate course &middot; Course leader. From how cameras form images to high-speed cinematic motion, HDR imaging and computational camera design.</p></div>
+        <div class="card"><h3>Introduction to Computer Systems</h3><p>Undergraduate course. Foundations of computer systems taught with a hands-on perspective.</p></div>
+        <div class="card"><h3>Machine Vision</h3><p>Graduate course. Core concepts and modern methods in visual perception and image analysis.</p></div>
+        <div class="card"><h3>Mathematical Foundations of Intelligence: Linear Algebra</h3><p>Graduate course. Linear algebra tools for machine learning and vision.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Contact</div>
+        <h2>Find Us</h2>
+        <p>We welcome collaborations, visits and enquiries from prospective students.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="card contact-card">
+          <h3>Beijing Jiaotong University</h3>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM8 4v16M16 4v16M4 9h16M4 15h16"/></svg><span><b>School</b>School of Computer Science and Technology</span></div>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Office</b>Information Building, Room 618, No. 3 Shangyuancun, Haidian, Beijing 100044, P.R. China</span></div>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Phone</b><span class="mono">+86-10-51688616</span></span></div>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg><span><b>Email</b><a href="mailto:ykchang@bjtu.edu.cn">ykchang@bjtu.edu.cn</a></span></div>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><b>Web</b><a href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">Faculty page</a> &middot; <a href="https://scholar.google.com/citations?user=qFW6Vd4AAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></div>
+        </div>
+        <div class="cta-box">
+          <h3>Interested in joining us?</h3>
+          <p>We are always looking for self-motivated students and collaborators in computational photography, spike vision and image restoration. Send us a short note about your interests and background.</p>
+          <a class="btn btn-primary" href="mailto:ykchang@bjtu.edu.cn?subject=XYZ2-Lab%20Inquiry">Email the PI</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>XYZ&sup2;-Lab</strong> &middot; Beijing Jiaotong University &middot; &copy; 2026</div>
+      <div class="footer-links">
+        <a href="#home">Home</a><a href="#publications">Publications</a>
+        <a href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">PI Profile</a>
+        <a href="mailto:ykchang@bjtu.edu.cn">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle
+      var root = document.documentElement;
+      var saved = localStorage.getItem('xyz2lab-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        root.classList.toggle('dark');
+        localStorage.setItem('xyz2lab-theme', root.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // Mobile menu
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      menuBtn.addEventListener('click', function () {
+        mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+      });
+      Array.prototype.forEach.call(mobileMenu.querySelectorAll('a'), function (a) {
+        a.addEventListener('click', function () { mobileMenu.style.display = 'none'; });
+      });
+
+      // Publication filter
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var pubYears = document.querySelectorAll('.pub-year');
+      var pubItems = document.querySelectorAll('.pub-item');
+      Array.prototype.forEach.call(filterBtns, function (btn) {
+        btn.addEventListener('click', function () {
+          Array.prototype.forEach.call(filterBtns, function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-filter');
+          Array.prototype.forEach.call(pubItems, function (item) {
+            var y = item.getAttribute('data-year');
+            var show = f === 'all' || y === f || (f === '2023' && Number(y) <= 2023);
+            item.style.display = show ? 'grid' : 'none';
+          });
+          Array.prototype.forEach.call(pubYears, function (yearEl) {
+            var y = yearEl.getAttribute('data-year');
+            yearEl.style.display = (f === 'all' || y === f) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Scroll reveal + active nav
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-links a');
+      var revealEls = document.querySelectorAll('.reveal');
+      function onScroll() {
+        var pos = window.scrollY + 120;
+        var current = '';
+        Array.prototype.forEach.call(sections, function (s) {
+          if (s.offsetTop <= pos) current = s.id;
+        });
+        Array.prototype.forEach.call(navLinks, function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+        Array.prototype.forEach.call(revealEls, function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
