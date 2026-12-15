@@ -186,6 +186,17 @@
     .timeline-item p { margin: 0; color: var(--text-muted); font-size: 15px; }
 
     /* Cards */
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .theme-card { display: flex; flex-direction: column; }
+    .theme-video {
+      aspect-ratio: 16 / 9; width: 100%; margin-bottom: 18px; border-radius: 12px;
+      overflow: hidden; background: #0b1f33; border: 1px solid var(--line);
+    }
+    .theme-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .theme-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .theme-head .card-icon { width: 40px; height: 40px; margin-bottom: 0; flex: 0 0 auto; }
+    .theme-head .card-icon svg { width: 21px; height: 21px; }
+    .theme-head h3 { margin: 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .card {
@@ -308,7 +319,7 @@
       section { padding: 62px 0; }
       .hero { padding: 56px 0 50px; }
       .hero h1 { font-size: clamp(27px, 7.6vw, 36px); letter-spacing: -1px; }
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .grid-2, .grid-4, .theme-grid { grid-template-columns: 1fr; }
       .pub-item { grid-template-columns: 1fr; gap: 8px; }
       .pub-badge { justify-self: start; padding: 4px 12px; }
       .project { grid-template-columns: 1fr; gap: 4px; }
@@ -360,28 +371,28 @@
       <div class="section-head">
         <div class="section-kicker">Research</div>
         <h2>What We Work On</h2>
-        <p>Our research sits at the intersection of low-level vision and computational cameras. We design novel sensing schemes — often combining spike sensors with conventional cameras — and develop the algorithms that make them useful.</p>
+        <p>Our research sits at the intersection of low-level vision, computational imaging and camera design. We co-design sensing and algorithms, from spike sensors and coded optics to robust image restoration.</p>
       </div>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-3h4"/></svg></div>
-          <h3>Spike Vision</h3>
+      <div class="theme-grid">
+        <div class="card theme-card">
+          <div class="theme-video"><video autoplay muted loop playsinline preload="metadata" poster="assets/videos/spike-vision.jpg"><source src="assets/videos/spike-vision.mp4" type="video/mp4"></video></div>
+          <div class="theme-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-3h4"/></svg></div><h3>Spike Vision</h3></div>
           <p>Exploiting asynchronous, microsecond-resolution spike streams for high-speed perception, reconstruction and stereo matching.</p>
         </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></div>
-          <h3>HDR &amp; HFR Imaging</h3>
+        <div class="card theme-card">
+          <div class="theme-video"><video autoplay muted loop playsinline preload="metadata" poster="assets/videos/hdr-hfr-imaging.jpg"><source src="assets/videos/hdr-hfr-imaging.mp4" type="video/mp4"></video></div>
+          <div class="theme-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></div><h3>HDR &amp; HFR Imaging</h3></div>
           <p>High-frame-rate, high-dynamic-range video from hybrid spike-RGB cameras, rolling mixed-bit spikings and rotating optical filters.</p>
         </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 14l5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.5"/></svg></div>
-          <h3>Image Restoration</h3>
-          <p>Reflection removal, rolling-shutter flicker removal, demosaicing and depth estimation from a single image or mixed light.</p>
+        <div class="card theme-card">
+          <div class="theme-video"><video autoplay muted loop playsinline preload="metadata" poster="assets/videos/lens-less-imaging.jpg"><source src="assets/videos/lens-less-imaging.mp4" type="video/mp4"></video></div>
+          <div class="theme-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><path d="M22 2l-6 6"/></svg></div><h3>Lens-less Imaging</h3></div>
+          <p>Computational imaging with coded optics and phase masks, recovering scene information beyond the limits of conventional lenses.</p>
         </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><path d="M22 2l-6 6"/></svg></div>
-          <h3>Computational Cameras</h3>
-          <p>Co-designing optics and algorithms: rotating polarizers, SpokeND filters, polarization modulation and panoramic camera systems.</p>
+        <div class="card theme-card">
+          <div class="theme-video"><video autoplay muted loop playsinline preload="metadata" poster="assets/videos/reflection-removal.jpg"><source src="assets/videos/reflection-removal.mp4" type="video/mp4"></video></div>
+          <div class="theme-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 14l5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.5"/></svg></div><h3>Reflection Removal</h3></div>
+          <p>Separating reflections from glass and transparencies in single images and videos using flash pairs, depth cues and learned physical models.</p>
         </div>
       </div>
     </div>
