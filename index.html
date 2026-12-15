@@ -289,6 +289,8 @@
     .footer-links a { color: #94a3b8; }
     .footer-links a:hover { color: #93c5fd; }
 
+    .zh-name { font-size: .6em; color: var(--text-muted); font-weight: 400; margin-left: 8px; letter-spacing: 0; }
+    .zh-name-block { display: block; font-size: 12px; color: var(--text-muted); font-weight: 400; margin-top: 2px; letter-spacing: 0; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
@@ -319,7 +321,7 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="#home" aria-label="XYZ squared Lab home">
+      <a class="brand" href="index.html" aria-label="XYZ squared Lab home">
         <span class="brand-mark">XYZ²</span>
         <span class="brand-text">
           <span class="brand-name">XYZ&sup2;-Lab</span>
@@ -327,13 +329,13 @@
         </span>
       </a>
       <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#news">News</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#people">People</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="people.html">People</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
@@ -347,9 +349,9 @@
     </div>
   </header>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#home">Home</a><a href="#news">News</a><a href="#research">Research</a>
-    <a href="#publications">Publications</a><a href="#people">People</a>
-    <a href="#teaching">Teaching</a><a href="#contact">Contact</a>
+    <a href="index.html">Home</a><a href="news.html">News</a><a href="research.html">Research</a>
+    <a href="publications.html">Publications</a><a href="people.html">People</a>
+    <a href="teaching.html">Teaching</a><a href="contact.html">Contact</a>
   </div>
 
   <!-- Hero -->
@@ -364,7 +366,7 @@
             <span>Spike Vision</span><span>HDR &amp; HFR Imaging</span><span>Image Restoration</span><span>Hybrid Cameras</span>
           </div>
           <div class="hero-buttons">
-            <a class="btn btn-primary" href="#publications">Explore Publications
+            <a class="btn btn-primary" href="publications.html">Explore Publications
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn btn-ghost" href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">PI Profile</a>
@@ -407,77 +409,6 @@
     </div>
   </section>
 
-  <!-- News -->
-  <section id="news" class="soft reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">What's New</div>
-        <h2>Recent News</h2>
-        <p>Updates on accepted papers, new projects and opportunities at XYZ&sup2;-Lab.</p>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="news-date">JUL 2026</div>
-          <h3>ACM Multimedia 2026 paper accepted</h3>
-          <p>Our paper "Fast-Rotating Panoramic HDR Reconstruction from Single-Second Spikes" was accepted to ACM MM 2026. <a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></p>
-        </div>
-        <div class="timeline-item">
-          <div class="news-date">JUN 2026</div>
-          <h3>ECCV 2026 acceptance</h3>
-          <p>"340 FPS Reflection-free Video from Spikes Modulated by a Rapidly Rotating Polarizer" was accepted to ECCV 2026.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="news-date">FEB 2026</div>
-          <h3>Two papers accepted at CVPR 2026</h3>
-          <p>Our work on rapidly rotating SpokeND filters for HDR/HFR video, and on 240 FPS stereo vision from monocular mixed spikes, was accepted to CVPR 2026.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="news-date">JAN 2026</div>
-          <h3>New appointment</h3>
-          <p>Dr. Yakun Chang joined Beijing Jiaotong University as a Tenured Associate Professor at the School of Computer Science and Technology.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="news-date">ONGOING</div>
-          <h3>PhD candidates wanted</h3>
-          <p>We are looking for self-motivated PhD candidates to work on computational photography and spike vision. <a href="#contact">Get in touch</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Research -->
-  <section id="research" class="reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Research</div>
-        <h2>What We Work On</h2>
-        <p>Our research sits at the intersection of low-level vision and computational cameras. We design novel sensing schemes — often combining spike sensors with conventional cameras — and develop the algorithms that make them useful.</p>
-      </div>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-3h4"/></svg></div>
-          <h3>Spike Vision</h3>
-          <p>Exploiting asynchronous, microsecond-resolution spike streams for high-speed perception, reconstruction and stereo matching.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></div>
-          <h3>HDR &amp; HFR Imaging</h3>
-          <p>High-frame-rate, high-dynamic-range video from hybrid spike-RGB cameras, rolling mixed-bit spikings and rotating optical filters.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 14l5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.5"/></svg></div>
-          <h3>Image Restoration</h3>
-          <p>Reflection removal, rolling-shutter flicker removal, demosaicing and depth estimation from a single image or mixed light.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><path d="M22 2l-6 6"/></svg></div>
-          <h3>Computational Cameras</h3>
-          <p>Co-designing optics and algorithms: rotating polarizers, SpokeND filters, polarization modulation and panoramic camera systems.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- About / PI -->
   <section id="about" class="soft reveal">
     <div class="container">
@@ -493,7 +424,7 @@
         </div>
         <div class="card pi-card">
           <div class="avatar"><span>YK</span><img src="assets/img/yakun-chang.jpg" alt="Yakun Chang" onerror="this.style.display='none'"></div>
-          <h3>Yakun Chang</h3>
+          <h3>Yakun Chang <span class="zh-name">常亚坤</span></h3>
           <div class="role">Tenured Associate Professor &middot; PI</div>
           <ul class="info-list">
             <li><b>Office</b><span>Information Building, Room 618</span></li>
@@ -508,274 +439,11 @@
     </div>
   </section>
 
-  <!-- Publications -->
-  <section id="publications" class="reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Publications</div>
-        <h2>Selected Publications</h2>
-        <p>Selected journal and conference papers. <strong>Yakun Chang</strong> is shown in bold; * denotes corresponding author, # denotes equal contribution.</p>
-      </div>
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="2026">2026</button>
-        <button class="filter-btn" data-filter="2025">2025</button>
-        <button class="filter-btn" data-filter="2024">2024</button>
-        <button class="filter-btn" data-filter="2023">2023 &amp; earlier</button>
-      </div>
-
-      <div class="pub-year" data-year="2026">2026</div>
-      <div class="pub-item" data-year="2026">
-        <div class="pub-badge">CVPR</div>
-        <div>
-          <div class="pub-title">HFR and HDR Video from Multi-Attenuated Spikes Using a Rapidly Rotating SpokeND Filter</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>#, Zhaojun Huang#, Siqi Yang, Yeliduosi Xiaokaiti, Shikui Wei, Yao Zhao, Tiejun Huang, Boxin Shi</div>
-          <div class="pub-meta"><span class="venue">CVPR 2026</span><span class="pub-links"><a href="assets/papers/cvpr2026_spokend_hdr_hfr.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2026">
-        <div class="pub-badge">CVPR</div>
-        <div>
-          <div class="pub-title">240 FPS Stereo Vision from Monocular Mixed Spikes</div>
-          <div class="pub-authors">Yeliduosi Xiaokaiti, <strong>Yakun Chang</strong>, Yang Bai, Zhaojun Huang, Peiqi Duan, Boxin Shi</div>
-          <div class="pub-meta"><span class="venue">CVPR 2026</span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2026">
-        <div class="pub-badge">ECCV</div>
-        <div>
-          <div class="pub-title">340 FPS Reflection-free Video from Spikes Modulated by a Rapidly Rotating Polarizer</div>
-          <div class="pub-authors">Lishuai Huang, Yeliduosi Xiaokaiti, Youwei Lyu, Langyue Chang, Boxin Shi, Shikui Wei, Yao Zhao, Meng Jian, Yashen Wang, <strong>Yakun Chang</strong>*</div>
-          <div class="pub-meta"><span class="venue">ECCV 2026</span><span class="pub-links"><a href="assets/papers/eccv2026_340fps_reflection_free.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2026">
-        <div class="pub-badge">ACM MM</div>
-        <div>
-          <div class="pub-title">Fast-Rotating Panoramic HDR Reconstruction from Single-Second Spikes</div>
-          <div class="pub-authors">Yuzhu Tao, <strong>Yakun Chang</strong>*, Shikui Wei, Lang Nie, Qingwen Li, Bo Li, Boxin Shi, Yao Zhao</div>
-          <div class="pub-meta"><span class="venue">ACM Multimedia 2026</span><span class="pub-links"><a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2026">
-        <div class="pub-badge">TMM</div>
-        <div>
-          <div class="pub-title">Glass-Casing-Free 3D Reconstruction</div>
-          <div class="pub-authors">Hao Ke, Bo Li, <strong>Yakun Chang</strong>, Cheng Cheng, Hong Li, Yao Zhao, Shikui Wei</div>
-          <div class="pub-meta"><span class="venue">IEEE TMM 2026</span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2026">
-        <div class="pub-badge">TCSVT</div>
-        <div>
-          <div class="pub-title">Seam-Guided Unsupervised Image Stitching with Parallax-Aware Mask Generation</div>
-          <div class="pub-authors">Yuzhu Tao, Lang Nie, <strong>Yakun Chang</strong>, Bo Li, Qingwen Li, Hong Li, Shikui Wei</div>
-          <div class="pub-meta"><span class="venue">IEEE TCSVT 2026</span></div>
-        </div>
-      </div>
-
-      <div class="pub-year" data-year="2025">2025</div>
-      <div class="pub-item" data-year="2025">
-        <div class="pub-badge">SPL</div>
-        <div>
-          <div class="pub-title">Several Points are all It Takes: Saluting User-Assisted Single Image Reflection Removal</div>
-          <div class="pub-authors">Lingzhi He, <strong>Yakun Chang</strong>, Yao Zhao</div>
-          <div class="pub-meta"><span class="venue">IEEE Signal Processing Letters 2025</span><span class="pub-links"><a href="assets/papers/spl2025_several_points_reflection_removal.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2025">
-        <div class="pub-badge">TMM</div>
-        <div>
-          <div class="pub-title">Rethinking Depth-Guided Reflection Removal</div>
-          <div class="pub-authors">Lingzhi He#, <strong>Yakun Chang</strong>#, Runmin Cong, Hongyu Liu, Shujuan Huang, Renshuai Tao, Yao Zhao</div>
-          <div class="pub-meta"><span class="venue">IEEE TMM 2025</span><span class="pub-links"><a href="assets/papers/tmm2025_rethinking_depth_guided_reflection_removal.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2025">
-        <div class="pub-badge">VCIP</div>
-        <div>
-          <div class="pub-title">Self-supervised Image Flicker Removal for Rolling-shutter Cameras</div>
-          <div class="pub-authors">Shuoxin Shan, Yujia Liu, Renshuai Tao, Yifei Xia, Shikui Wei, Yao Zhao, <strong>Yakun Chang</strong>*</div>
-          <div class="pub-meta"><span class="venue">VCIP 2025</span><span class="pub-links"><a href="assets/papers/vcip2025_self_supervised_flicker_removal.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2025">
-        <div class="pub-badge">TCSVT</div>
-        <div>
-          <div class="pub-title">Unbiased Sample Selection and Label Improvement for Mitigating Noisy Labels in Class-imbalanced Datasets</div>
-          <div class="pub-authors">Yuan Wang, <strong>Yakun Chang</strong>, Ying Qin, Yao Zhao, Shikui Wei</div>
-          <div class="pub-meta"><span class="venue">IEEE TCSVT 2025</span></div>
-        </div>
-      </div>
-
-      <div class="pub-year" data-year="2024">2024</div>
-      <div class="pub-item" data-year="2024">
-        <div class="pub-badge">CVPR</div>
-        <div>
-          <div class="pub-title">Towards HDR and HFR Video from Rolling-Mixed-Bit Spikings</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>#, Yeliduosi Xiaokaiti#, Yujia Liu, Bin Fan, Zhaojun Huang, Tiejun Huang, Boxin Shi</div>
-          <div class="pub-meta"><span class="venue">CVPR 2024</span><span class="pub-links"><a href="assets/papers/cvpr2024_rolling_mixed_bit_spikings.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2024">
-        <div class="pub-badge">ECCV</div>
-        <div>
-          <div class="pub-title">Real-data-driven 2000 FPS Color Video from Mosaicked Chromatic Spikes</div>
-          <div class="pub-authors">Siqi Yang#, Zhaojun Huang#, <strong>Yakun Chang</strong>, Bin Fan, Boxin Shi, Tiejun Huang</div>
-          <div class="pub-meta"><span class="venue">ECCV 2024</span><span class="pub-links"><a href="assets/papers/eccv2024_mosaicked_chromatic_spikes.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2024">
-        <div class="pub-badge">IJCV</div>
-        <div>
-          <div class="pub-title">Light Flickering Guided Reflection Removal</div>
-          <div class="pub-authors">Yuchen Hong#, <strong>Yakun Chang</strong>#, Jinxiu Liang, Lei Ma, Tiejun Huang, Boxin Shi</div>
-          <div class="pub-meta"><span class="venue">IJCV 2024</span><span class="pub-links"><a href="assets/papers/ijcv2024_light_flickering_reflection_removal.pdf" target="_blank">PDF</a><a href="https://link.springer.com/article/10.1007/s11263-024-02073-z" target="_blank" rel="noopener">Link</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2024">
-        <div class="pub-badge">AAAI</div>
-        <div>
-          <div class="pub-title">Colorizing Monochromatic Radiance Fields</div>
-          <div class="pub-authors">Yean Cheng, Renjie Wan, Shuchen Weng, Chengxuan Zhu, <strong>Yakun Chang</strong>, Boxin Shi</div>
-          <div class="pub-meta"><span class="venue">AAAI 2024</span><span class="pub-links"><a href="assets/papers/aaai2024_colorizing_radiance_fields.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2024">
-        <div class="pub-badge">TCSVT</div>
-        <div>
-          <div class="pub-title">Model-Free Rectification via Cascaded Distortion Model and Enhanced Backward Flow Network</div>
-          <div class="pub-authors">Jie Zhao, Shikui Wei, <strong>Yakun Chang</strong>, Tao Ruan, Yao Zhao</div>
-          <div class="pub-meta"><span class="venue">IEEE TCSVT 2024</span></div>
-        </div>
-      </div>
-
-      <div class="pub-year" data-year="2023">2023 &amp; earlier</div>
-      <div class="pub-item" data-year="2023">
-        <div class="pub-badge">CVPR</div>
-        <div>
-          <div class="pub-title">1000 FPS HDR Video with a Spike-RGB Hybrid Camera</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>, Chu Zhou, Yucheng Hong, Liwen Hu, Chao Xu, Tiejun Huang, Boxin Shi</div>
-          <div class="pub-meta"><span class="venue">CVPR 2023</span><span class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Chang_1000_FPS_HDR_Video_With_a_Spike-RGB_Hybrid_Camera_CVPR_2023_paper.html" target="_blank" rel="noopener">Project page</a><a href="assets/papers/cvpr2023_1000fps_hdr_spike_rgb.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2023">
-        <div class="pub-badge">IJCV</div>
-        <div>
-          <div class="pub-title">Siamese Dense Network for Reflection Removal with Flash and No-Flash Image Pairs</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Jun Sun, Fengqiao Wang</div>
-          <div class="pub-meta"><span class="venue">IJCV 2020</span><span class="pub-links"><a href="https://link.springer.com/article/10.1007/s11263-019-01276-z" target="_blank" rel="noopener">Link</a><a href="assets/papers/ijcv2020_siamese_dense_reflection_removal.pdf" target="_blank">PDF</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2023">
-        <div class="pub-badge">TIP</div>
-        <div>
-          <div class="pub-title">Single Image Reflection Removal Using Convolutional Neural Networks</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung</div>
-          <div class="pub-meta"><span class="venue">IEEE TIP 2019</span><span class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/8529204" target="_blank" rel="noopener">Link</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2023">
-        <div class="pub-badge">TCYB</div>
-        <div>
-          <div class="pub-title">Joint Reflection Removal and Depth Estimation from a Single Image</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Jun Sun</div>
-          <div class="pub-meta"><span class="venue">IEEE TCYB 2020</span><span class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/8957259" target="_blank" rel="noopener">Link</a></span></div>
-        </div>
-      </div>
-      <div class="pub-item" data-year="2023">
-        <div class="pub-badge">Neurocomputing</div>
-        <div>
-          <div class="pub-title">FinerPCN: High Fidelity Point Cloud Completion Network Using Pointwise Convolution</div>
-          <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Yuanquan Xu</div>
-          <div class="pub-meta"><span class="venue">Neurocomputing 2021</span><span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S0925231221010109" target="_blank" rel="noopener">Link</a></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects" class="soft reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Projects</div>
-        <h2>Selected Projects</h2>
-      </div>
-      <div class="project"><div class="years">2026 – 2027</div><div><h3>High-Speed Imaging Project</h3><p>Lead investigator; developing high-speed, high-definition, high-dynamic-range imaging systems and algorithms.</p></div></div>
-      <div class="project"><div class="years">2024 – 2027</div><div><h3>Beijing Jiaotong University Talent Fund</h3><p>Principal investigator; research on computational photography and spike-based video reconstruction.</p></div></div>
-      <div class="project"><div class="years">2022 – 2023</div><div><h3>China Postdoctoral Science Foundation</h3><p>Principal investigator; high-speed color video reconstruction from hybrid spike cameras.</p></div></div>
-      <div class="project"><div class="years">2021 – 2024</div><div><h3>MOST Innovation 2030 Major Project</h3><p>Key contributor; ultra-high-speed pulse-vision algorithms for high-definition imaging chips and systems.</p></div></div>
-    </div>
-  </section>
-
-  <!-- People -->
-  <section id="people" class="reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Team</div>
-        <h2>People</h2>
-      </div>
-      <div class="grid-4">
-        <div class="card person-card"><div class="avatar">YW</div><h3>Yu Wang</h3><p>PhD Student, 2026</p></div>
-        <div class="card person-card"><div class="avatar">SS</div><h3>Shuoxin Shan</h3><p>Master Student, 2024</p></div>
-        <div class="card person-card"><div class="avatar">SY</div><h3>Shaoqi Yu</h3><p>Master Student, 2025</p></div>
-        <div class="card person-card"><div class="avatar">LH</div><h3>Lishuai Huang</h3><p>Master Student, 2025</p></div>
-        <div class="card person-card"><div class="avatar">WL</div><h3>Wen Li</h3><p>Master Student, 2025</p></div>
-        <div class="card person-card"><div class="avatar">HW</div><h3>Haojie Wang</h3><p>Master Student, 2026</p></div>
-        <div class="card person-card"><div class="avatar">FZ</div><h3>Fengting Zhang</h3><p>Master Student, 2026</p></div>
-        <div class="card person-card"><div class="avatar">ZW</div><h3>Zixiang Wang</h3><p>Master Student, 2026</p></div>
-        <div class="card person-card"><div class="avatar">JW</div><h3>Jiebin Wang</h3><p>Master Student, 2026</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Teaching -->
-  <section id="teaching" class="soft reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Teaching</div>
-        <h2>Courses</h2>
-      </div>
-      <div class="grid-2">
-        <div class="card"><h3>Computational Photography</h3><p>Undergraduate course &middot; Course leader. From how cameras form images to high-speed cinematic motion, HDR imaging and computational camera design.</p></div>
-        <div class="card"><h3>Introduction to Computer Systems</h3><p>Undergraduate course. Foundations of computer systems taught with a hands-on perspective.</p></div>
-        <div class="card"><h3>Machine Vision</h3><p>Graduate course. Core concepts and modern methods in visual perception and image analysis.</p></div>
-        <div class="card"><h3>Mathematical Foundations of Intelligence: Linear Algebra</h3><p>Graduate course. Linear algebra tools for machine learning and vision.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="reveal">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Contact</div>
-        <h2>Find Us</h2>
-        <p>We welcome collaborations, visits and enquiries from prospective students.</p>
-      </div>
-      <div class="contact-wrap">
-        <div class="card contact-card">
-          <h3>Beijing Jiaotong University</h3>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM8 4v16M16 4v16M4 9h16M4 15h16"/></svg><span><b>School</b>School of Computer Science and Technology</span></div>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Office</b>Information Building, Room 618, No. 3 Shangyuancun, Haidian, Beijing 100044, P.R. China</span></div>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Phone</b><span class="mono">+86-10-51688616</span></span></div>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg><span><b>Email</b><a href="mailto:ykchang@bjtu.edu.cn">ykchang@bjtu.edu.cn</a></span></div>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><b>Web</b><a href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">Faculty page</a> &middot; <a href="https://scholar.google.com/citations?user=qFW6Vd4AAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></div>
-        </div>
-        <div class="cta-box">
-          <h3>Interested in joining us?</h3>
-          <p>We are always looking for self-motivated students and collaborators in computational photography, spike vision and image restoration. Send us a short note about your interests and background.</p>
-          <a class="btn btn-primary" href="mailto:ykchang@bjtu.edu.cn?subject=XYZ2-Lab%20Inquiry">Email the PI</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <div class="container footer-inner">
       <div><strong>XYZ&sup2;-Lab</strong> &middot; Beijing Jiaotong University &middot; &copy; 2026</div>
       <div class="footer-links">
-        <a href="#home">Home</a><a href="#publications">Publications</a>
+        <a href="index.html">Home</a><a href="publications.html">Publications</a>
         <a href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">PI Profile</a>
         <a href="mailto:ykchang@bjtu.edu.cn">Email</a>
       </div>
@@ -783,68 +451,59 @@
   </footer>
 
   <script>
-    (function () {
-      // Theme toggle
-      var root = document.documentElement;
-      var saved = localStorage.getItem('xyz2lab-theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
-      document.getElementById('themeToggle').addEventListener('click', function () {
-        root.classList.toggle('dark');
-        localStorage.setItem('xyz2lab-theme', root.classList.contains('dark') ? 'dark' : 'light');
-      });
+(function () {
+  var root = document.documentElement;
+  var saved = localStorage.getItem('xyz2lab-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
+  var themeBtn = document.getElementById('themeToggle');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    root.classList.toggle('dark');
+    localStorage.setItem('xyz2lab-theme', root.classList.contains('dark') ? 'dark' : 'light');
+  });
 
-      // Mobile menu
-      var menuBtn = document.getElementById('menuBtn');
-      var mobileMenu = document.getElementById('mobileMenu');
-      menuBtn.addEventListener('click', function () {
-        mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
-      });
-      Array.prototype.forEach.call(mobileMenu.querySelectorAll('a'), function (a) {
-        a.addEventListener('click', function () { mobileMenu.style.display = 'none'; });
-      });
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn) menuBtn.addEventListener('click', function () {
+    mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+  });
+  if (mobileMenu) Array.prototype.forEach.call(mobileMenu.querySelectorAll('a'), function (a) {
+    a.addEventListener('click', function () { mobileMenu.style.display = 'none'; });
+  });
 
-      // Publication filter
-      var filterBtns = document.querySelectorAll('.filter-btn');
-      var pubYears = document.querySelectorAll('.pub-year');
-      var pubItems = document.querySelectorAll('.pub-item');
-      Array.prototype.forEach.call(filterBtns, function (btn) {
-        btn.addEventListener('click', function () {
-          Array.prototype.forEach.call(filterBtns, function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var f = btn.getAttribute('data-filter');
-          Array.prototype.forEach.call(pubItems, function (item) {
-            var y = item.getAttribute('data-year');
-            var show = f === 'all' || y === f || (f === '2023' && Number(y) <= 2023);
-            item.style.display = show ? 'grid' : 'none';
-          });
-          Array.prototype.forEach.call(pubYears, function (yearEl) {
-            var y = yearEl.getAttribute('data-year');
-            yearEl.style.display = (f === 'all' || y === f) ? 'flex' : 'none';
-          });
-        });
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var pubYears = document.querySelectorAll('.pub-year');
+  var pubItems = document.querySelectorAll('.pub-item');
+  Array.prototype.forEach.call(filterBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      Array.prototype.forEach.call(filterBtns, function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      Array.prototype.forEach.call(pubItems, function (item) {
+        var y = item.getAttribute('data-year');
+        item.style.display = (f === 'all' || y === f || (f === '2023' && Number(y) <= 2023)) ? 'grid' : 'none';
       });
+      Array.prototype.forEach.call(pubYears, function (el) {
+        var y = el.getAttribute('data-year');
+        el.style.display = (f === 'all' || y === f) ? 'flex' : 'none';
+      });
+    });
+  });
 
-      // Scroll reveal + active nav
-      var sections = document.querySelectorAll('section[id]');
-      var navLinks = document.querySelectorAll('.nav-links a');
-      var revealEls = document.querySelectorAll('.reveal');
-      function onScroll() {
-        var pos = window.scrollY + 120;
-        var current = '';
-        Array.prototype.forEach.call(sections, function (s) {
-          if (s.offsetTop <= pos) current = s.id;
-        });
-        Array.prototype.forEach.call(navLinks, function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-        });
-        Array.prototype.forEach.call(revealEls, function (el) {
-          if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
-        });
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-  </script>
+  var page = location.pathname.split('/').pop() || 'index.html';
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-links a'), function (a) {
+    if (a.getAttribute('href') === page) a.classList.add('active');
+  });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  function reveal() {
+    Array.prototype.forEach.call(revealEls, function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', reveal, { passive: true });
+  reveal();
+})();
+</script>
 </body>
 </html>
