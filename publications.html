@@ -232,10 +232,16 @@
     }
     .pub-year::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .pub-item {
-      display: grid; grid-template-columns: 78px 1fr; gap: 18px;
+      display: grid; grid-template-columns: 78px 1fr 132px; gap: 18px; align-items: start;
       padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px;
       background: var(--bg-elevated); margin-bottom: 12px; transition: all .25s ease;
     }
+    .pub-thumb {
+      display: block; width: 132px; height: 88px; justify-self: end;
+      border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg);
+    }
+    .pub-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .pub-item:hover .pub-thumb img { transform: scale(1.06); }
     .pub-item:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateX(3px); }
     .pub-badge {
       align-self: start; text-align: center; font-family: "Roboto Mono", monospace;
@@ -309,7 +315,8 @@
       .hero { padding: 56px 0 50px; }
       .hero h1 { font-size: clamp(27px, 7.6vw, 36px); letter-spacing: -1px; }
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
-      .pub-item { grid-template-columns: 1fr; gap: 8px; }
+      .pub-item { grid-template-columns: 64px 1fr 96px; gap: 10px; padding: 14px; }
+      .pub-thumb { width: 96px; height: 68px; }
       .pub-badge { justify-self: start; padding: 4px 12px; }
       .project { grid-template-columns: 1fr; gap: 4px; }
       .brand-sub { display: none; }
@@ -378,6 +385,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>#, Zhaojun Huang#, Siqi Yang, Yeliduosi Xiaokaiti, Shikui Wei, Yao Zhao, Tiejun Huang, Boxin Shi</div>
           <div class="pub-meta"><span class="venue">CVPR 2026</span><span class="pub-links"><a href="assets/papers/cvpr2026_spokend_hdr_hfr.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/cvpr2026_spokend_hdr_hfr.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/cvpr2026_spokend.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2026">
         <div class="pub-badge">CVPR</div>
@@ -386,6 +394,7 @@
           <div class="pub-authors">Yeliduosi Xiaokaiti, <strong>Yakun Chang</strong>, Yang Bai, Zhaojun Huang, Peiqi Duan, Boxin Shi</div>
           <div class="pub-meta"><span class="venue">CVPR 2026</span></div>
         </div>
+        <div class="pub-thumb"><img src="assets/img/publications/cvpr2026_stereo.jpg" alt="Representative figure"></div>
       </div>
       <div class="pub-item" data-year="2026">
         <div class="pub-badge">ECCV</div>
@@ -394,6 +403,7 @@
           <div class="pub-authors">Lishuai Huang, Yeliduosi Xiaokaiti, Youwei Lyu, Langyue Chang, Boxin Shi, Shikui Wei, Yao Zhao, Meng Jian, Yashen Wang, <strong>Yakun Chang</strong>*</div>
           <div class="pub-meta"><span class="venue">ECCV 2026</span><span class="pub-links"><a href="assets/papers/eccv2026_340fps_reflection_free.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/eccv2026_340fps_reflection_free.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/eccv2026_340fps.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2026">
         <div class="pub-badge">ACM MM</div>
@@ -402,6 +412,7 @@
           <div class="pub-authors">Yuzhu Tao, <strong>Yakun Chang</strong>*, Shikui Wei, Lang Nie, Qingwen Li, Bo Li, Boxin Shi, Yao Zhao</div>
           <div class="pub-meta"><span class="venue">ACM Multimedia 2026</span><span class="pub-links"><a href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener">DOI</a></span></div>
         </div>
+        <a class="pub-thumb" href="https://doi.org/10.1145/3767308.3835660" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/acmmm2026_panorama.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2026">
         <div class="pub-badge">TMM</div>
@@ -410,6 +421,7 @@
           <div class="pub-authors">Hao Ke, Bo Li, <strong>Yakun Chang</strong>, Cheng Cheng, Hong Li, Yao Zhao, Shikui Wei</div>
           <div class="pub-meta"><span class="venue">IEEE TMM 2026</span></div>
         </div>
+        <div class="pub-thumb"><img src="assets/img/publications/tmm2026_glass.jpg" alt="Representative figure"></div>
       </div>
       <div class="pub-item" data-year="2026">
         <div class="pub-badge">TCSVT</div>
@@ -418,6 +430,7 @@
           <div class="pub-authors">Yuzhu Tao, Lang Nie, <strong>Yakun Chang</strong>, Bo Li, Qingwen Li, Hong Li, Shikui Wei</div>
           <div class="pub-meta"><span class="venue">IEEE TCSVT 2026</span></div>
         </div>
+        <div class="pub-thumb"><img src="assets/img/publications/tcsvt2026_stitching.jpg" alt="Representative figure"></div>
       </div>
 
       <div class="pub-year" data-year="2025">2025</div>
@@ -428,6 +441,7 @@
           <div class="pub-authors">Lingzhi He, <strong>Yakun Chang</strong>, Yao Zhao</div>
           <div class="pub-meta"><span class="venue">IEEE Signal Processing Letters 2025</span><span class="pub-links"><a href="assets/papers/spl2025_several_points_reflection_removal.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/spl2025_several_points_reflection_removal.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/spl2025_points.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2025">
         <div class="pub-badge">TMM</div>
@@ -436,6 +450,7 @@
           <div class="pub-authors">Lingzhi He#, <strong>Yakun Chang</strong>#, Runmin Cong, Hongyu Liu, Shujuan Huang, Renshuai Tao, Yao Zhao</div>
           <div class="pub-meta"><span class="venue">IEEE TMM 2025</span><span class="pub-links"><a href="assets/papers/tmm2025_rethinking_depth_guided_reflection_removal.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/tmm2025_rethinking_depth_guided_reflection_removal.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/tmm2025_depth.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2025">
         <div class="pub-badge">VCIP</div>
@@ -444,6 +459,7 @@
           <div class="pub-authors">Shuoxin Shan, Yujia Liu, Renshuai Tao, Yifei Xia, Shikui Wei, Yao Zhao, <strong>Yakun Chang</strong>*</div>
           <div class="pub-meta"><span class="venue">VCIP 2025</span><span class="pub-links"><a href="assets/papers/vcip2025_self_supervised_flicker_removal.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/vcip2025_self_supervised_flicker_removal.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/vcip2025_flicker.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2025">
         <div class="pub-badge">TCSVT</div>
@@ -452,6 +468,7 @@
           <div class="pub-authors">Yuan Wang, <strong>Yakun Chang</strong>, Ying Qin, Yao Zhao, Shikui Wei</div>
           <div class="pub-meta"><span class="venue">IEEE TCSVT 2025</span></div>
         </div>
+        <div class="pub-thumb"><img src="assets/img/publications/tcsvt2025_noisy.jpg" alt="Representative figure"></div>
       </div>
 
       <div class="pub-year" data-year="2024">2024</div>
@@ -462,6 +479,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>#, Yeliduosi Xiaokaiti#, Yujia Liu, Bin Fan, Zhaojun Huang, Tiejun Huang, Boxin Shi</div>
           <div class="pub-meta"><span class="venue">CVPR 2024</span><span class="pub-links"><a href="assets/papers/cvpr2024_rolling_mixed_bit_spikings.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/cvpr2024_rolling_mixed_bit_spikings.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/cvpr2024_rmb.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2024">
         <div class="pub-badge">ECCV</div>
@@ -470,6 +488,7 @@
           <div class="pub-authors">Siqi Yang#, Zhaojun Huang#, <strong>Yakun Chang</strong>, Bin Fan, Boxin Shi, Tiejun Huang</div>
           <div class="pub-meta"><span class="venue">ECCV 2024</span><span class="pub-links"><a href="assets/papers/eccv2024_mosaicked_chromatic_spikes.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/eccv2024_mosaicked_chromatic_spikes.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/eccv2024_chromatic.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2024">
         <div class="pub-badge">IJCV</div>
@@ -478,6 +497,7 @@
           <div class="pub-authors">Yuchen Hong#, <strong>Yakun Chang</strong>#, Jinxiu Liang, Lei Ma, Tiejun Huang, Boxin Shi</div>
           <div class="pub-meta"><span class="venue">IJCV 2024</span><span class="pub-links"><a href="assets/papers/ijcv2024_light_flickering_reflection_removal.pdf" target="_blank">PDF</a><a href="https://link.springer.com/article/10.1007/s11263-024-02073-z" target="_blank" rel="noopener">Link</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/ijcv2024_light_flickering_reflection_removal.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/ijcv2024_flicker.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2024">
         <div class="pub-badge">AAAI</div>
@@ -486,6 +506,7 @@
           <div class="pub-authors">Yean Cheng, Renjie Wan, Shuchen Weng, Chengxuan Zhu, <strong>Yakun Chang</strong>, Boxin Shi</div>
           <div class="pub-meta"><span class="venue">AAAI 2024</span><span class="pub-links"><a href="assets/papers/aaai2024_colorizing_radiance_fields.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="assets/papers/aaai2024_colorizing_radiance_fields.pdf" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/aaai2024_radiance.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2024">
         <div class="pub-badge">TCSVT</div>
@@ -494,6 +515,7 @@
           <div class="pub-authors">Jie Zhao, Shikui Wei, <strong>Yakun Chang</strong>, Tao Ruan, Yao Zhao</div>
           <div class="pub-meta"><span class="venue">IEEE TCSVT 2024</span></div>
         </div>
+        <div class="pub-thumb"><img src="assets/img/publications/tcsvt2024_rectification.jpg" alt="Representative figure"></div>
       </div>
 
       <div class="pub-year" data-year="2023">2023 &amp; earlier</div>
@@ -504,6 +526,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>, Chu Zhou, Yucheng Hong, Liwen Hu, Chao Xu, Tiejun Huang, Boxin Shi</div>
           <div class="pub-meta"><span class="venue">CVPR 2023</span><span class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Chang_1000_FPS_HDR_Video_With_a_Spike-RGB_Hybrid_Camera_CVPR_2023_paper.html" target="_blank" rel="noopener">Project page</a><a href="assets/papers/cvpr2023_1000fps_hdr_spike_rgb.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="https://openaccess.thecvf.com/content/CVPR2023/html/Chang_1000_FPS_HDR_Video_With_a_Spike-RGB_Hybrid_Camera_CVPR_2023_paper.html" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/cvpr2023_1000fps.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2023">
         <div class="pub-badge">IJCV</div>
@@ -512,6 +535,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Jun Sun, Fengqiao Wang</div>
           <div class="pub-meta"><span class="venue">IJCV 2020</span><span class="pub-links"><a href="https://link.springer.com/article/10.1007/s11263-019-01276-z" target="_blank" rel="noopener">Link</a><a href="assets/papers/ijcv2020_siamese_dense_reflection_removal.pdf" target="_blank">PDF</a></span></div>
         </div>
+        <a class="pub-thumb" href="https://link.springer.com/article/10.1007/s11263-019-01276-z" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/ijcv2020_siamese.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2023">
         <div class="pub-badge">TIP</div>
@@ -520,6 +544,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung</div>
           <div class="pub-meta"><span class="venue">IEEE TIP 2019</span><span class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/8529204" target="_blank" rel="noopener">Link</a></span></div>
         </div>
+        <a class="pub-thumb" href="https://ieeexplore.ieee.org/abstract/document/8529204" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/tip2019_reflection.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2023">
         <div class="pub-badge">TCYB</div>
@@ -528,6 +553,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Jun Sun</div>
           <div class="pub-meta"><span class="venue">IEEE TCYB 2020</span><span class="pub-links"><a href="https://ieeexplore.ieee.org/abstract/document/8957259" target="_blank" rel="noopener">Link</a></span></div>
         </div>
+        <a class="pub-thumb" href="https://ieeexplore.ieee.org/abstract/document/8957259" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/tcyb2020_joint.jpg" alt="Representative figure"></a>
       </div>
       <div class="pub-item" data-year="2023">
         <div class="pub-badge">Neurocomputing</div>
@@ -536,6 +562,7 @@
           <div class="pub-authors"><strong>Yakun Chang</strong>, Cheolkon Jung, Yuanquan Xu</div>
           <div class="pub-meta"><span class="venue">Neurocomputing 2021</span><span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S0925231221010109" target="_blank" rel="noopener">Link</a></span></div>
         </div>
+        <a class="pub-thumb" href="https://www.sciencedirect.com/science/article/pii/S0925231221010109" target="_blank" rel="noopener" aria-label="View paper figure"><img src="assets/img/publications/neuro2021_finerpcn.jpg" alt="Representative figure"></a>
       </div>
     </div>
   </section>
