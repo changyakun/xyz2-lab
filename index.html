@@ -153,15 +153,6 @@
       font-size: 12px; color: #dbeafe; backdrop-filter: blur(6px);
     }
     .float-badge b { font-size: 18px; color: #fff; display: block; line-height: 1.2; }
-    .stats {
-      position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-      margin-top: 56px; border: 1px solid rgba(148, 197, 255, .18); border-radius: 14px; overflow: hidden;
-      background: rgba(148, 197, 255, .12);
-    }
-    .stat { background: rgba(9, 24, 42, .75); padding: 20px 18px; text-align: center; }
-    .stat b { display: block; font-size: 27px; color: #fff; font-weight: 900; }
-    .stat span { font-size: 12px; color: #93c5fd; letter-spacing: 1px; text-transform: uppercase; }
-
     /* ---------- Sections ---------- */
     section { padding: 88px 0; }
     section.soft { background: var(--bg-soft); }
@@ -210,6 +201,7 @@
       position: relative; overflow: hidden;
     }
     .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .pi-card .avatar { width: 200px; height: 200px; font-size: 64px; margin-bottom: 22px; }
     .pi-card h3 { margin: 0; font-size: 22px; color: var(--text-strong); }
     .pi-card .role { color: var(--accent); font-weight: 700; font-size: 14px; margin: 4px 0 16px; }
     .info-list { list-style: none; padding: 0; margin: 0; text-align: left; font-size: 14px; }
@@ -289,7 +281,7 @@
     .footer-links a { color: #94a3b8; }
     .footer-links a:hover { color: #93c5fd; }
 
-    .zh-name { font-size: .6em; color: var(--text-muted); font-weight: 400; margin-left: 8px; letter-spacing: 0; }
+    .zh-name { font-size: 1em; color: var(--text-strong); font-weight: 700; margin-left: 8px; letter-spacing: 0; }
     .zh-name-block { display: block; font-size: 12px; color: var(--text-muted); font-weight: 400; margin-top: 2px; letter-spacing: 0; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.visible { opacity: 1; transform: none; }
@@ -301,7 +293,6 @@
       .hero h1 { font-size: clamp(36px, 7vw, 56px); }
       .hero-visual { display: none; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .stats { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
       .container, .nav-inner { width: calc(100% - 32px); }
@@ -309,6 +300,7 @@
       .hero { padding: 56px 0 50px; }
       .hero h1 { font-size: clamp(27px, 7.6vw, 36px); letter-spacing: -1px; }
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .pi-card .avatar { width: 160px; height: 160px; }
       .pub-item { grid-template-columns: 1fr; gap: 8px; }
       .pub-badge { justify-self: start; padding: 4px 12px; }
       .project { grid-template-columns: 1fr; gap: 4px; }
@@ -431,12 +423,6 @@
           </svg>
           <div class="float-badge"><b>AI + Physics</b>Computational imaging</div>
         </div>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>30+</b><span>Publications</span></div>
-        <div class="stat"><b>CVPR / ECCV / ICCV</b><span>Top vision venues</span></div>
-        <div class="stat"><b>4</b><span>Research themes</span></div>
-        <div class="stat"><b>BJTU</b><span>Est. research group</span></div>
       </div>
     </div>
   </section>
