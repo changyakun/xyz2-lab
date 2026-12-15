@@ -11,16 +11,12 @@
   </defs>
   <g transform="translate(12,12)">
     <g fill="none" stroke="#3f5a7d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M44 32 L52.6 20 Q54 18 56 18 H64 Q66 18 67.4 20 L76 32"/>
-      <line x1="50" y1="26" x2="70" y2="26"/>
-      <line x1="14" y1="32" x2="38" y2="32"/>
-      <line x1="82" y1="32" x2="100" y2="32"/>
-      <line x1="10" y1="40" x2="10" y2="90"/>
-      <line x1="14" y1="100" x2="52" y2="100"/>
-      <line x1="68" y1="100" x2="100" y2="100"/>
-      <line x1="106" y1="44" x2="106" y2="88"/>
-      <line x1="100" y1="44" x2="112" y2="44"/>
-      <line x1="100" y1="88" x2="112" y2="88"/>
+      <path d="M19 32 H101 Q112 32 112 43 V89 Q112 100 101 100 H19 Q8 100 8 89 V43 Q8 32 19 32 Z"/>
+      <path d="M44 28 L52.6 16 Q54 14 56 14 H64 Q66 14 67.4 16 L76 28"/>
+      <line x1="50" y1="22" x2="70" y2="22"/>
+      <line x1="100" y1="48" x2="100" y2="84"/>
+      <line x1="94" y1="48" x2="106" y2="48"/>
+      <line x1="94" y1="84" x2="106" y2="84"/>
     </g>
     <circle cx="60" cy="66" r="30" fill="url(#fld)" stroke="#3f5a7d" stroke-width="3"/>
     <polygon points="60,44 79.05,55 79.05,77 60,88 40.95,77 40.95,55" fill="url(#hex)" stroke="#3f5a7d" stroke-width="1.8" stroke-linejoin="round"/>
