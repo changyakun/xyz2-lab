@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="XYZ^2-Lab at Beijing Jiaotong University — research in computational photography, computational imaging, HDR/HFR video and image restoration.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <title>Contact | XYZ&sup2;-Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,13 +69,9 @@
     .nav-inner { display: flex; align-items: center; width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
     .brand { display: flex; align-items: center; gap: 12px; color: var(--text-strong); }
     .brand:hover { color: var(--text-strong); }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 12px; flex: none;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      color: #fff; display: grid; place-items: center;
-      font-weight: 900; font-size: 15px; letter-spacing: -.5px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, .28);
-    }
+    .brand-mark { width: 40px; height: 40px; flex: none; overflow: visible; }
+    .brand-mark .bm-ring, .brand-mark .bm-blade, .brand-mark .bm-spoke { fill: none; stroke: var(--accent); }
+    .brand-mark .bm-core { fill: #38bdf8; }
     .brand-text { line-height: 1.15; }
     .brand-name { font-size: 19px; font-weight: 900; letter-spacing: .3px; }
     .brand-sub { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); }
@@ -322,7 +319,16 @@
   <header class="navbar">
     <div class="nav-inner">
       <a class="brand" href="index.html" aria-label="XYZ squared Lab home">
-        <span class="brand-mark">XYZ²</span>
+        <svg class="brand-mark" viewBox="0 0 120 120" role="img" aria-label="XYZ squared Lab logo">
+          <circle class="bm-ring" cx="60" cy="60" r="54" stroke-width="5"/>
+          <polygon class="bm-blade" points="60,20 94.6,40 94.6,80 60,100 25.4,80 25.4,40" stroke-width="3.5" stroke-linejoin="round"/>
+          <g class="bm-spoke" stroke-width="2.2">
+            <line x1="60" y1="20" x2="60" y2="60"/><line x1="94.6" y1="40" x2="60" y2="60"/>
+            <line x1="94.6" y1="80" x2="60" y2="60"/><line x1="60" y1="100" x2="60" y2="60"/>
+            <line x1="25.4" y1="80" x2="60" y2="60"/><line x1="25.4" y1="40" x2="60" y2="60"/>
+          </g>
+          <circle class="bm-core" cx="60" cy="60" r="12"/>
+        </svg>
         <span class="brand-text">
           <span class="brand-name">XYZ&sup2;-Lab</span>
           <span class="brand-sub">Beijing Jiaotong University</span>
