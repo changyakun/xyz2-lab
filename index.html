@@ -162,6 +162,16 @@
     .section-head p { color: var(--text-muted); max-width: 700px; margin: 0; font-size: 16px; }
     .lead { font-size: 18px; color: var(--text); }
     .lead + .lead { margin-top: 16px; }
+    .cv-block { margin-top: 30px; }
+    .cv-title { font-size: 13px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .cv-list { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+    .cv-list li { position: relative; padding: 0 0 18px 22px; }
+    .cv-list li:last-child { padding-bottom: 0; }
+    .cv-list li::before { content: ""; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-elevated); }
+    .cv-place { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+    .cv-role { font-size: 14px; color: var(--text); margin-top: 2px; }
+    .cv-advisor { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .cv-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 1px 8px; margin-left: 8px; vertical-align: 1px; }
 
     /* News timeline */
     .timeline { position: relative; margin-left: 8px; border-left: 2px solid var(--line); padding-left: 30px; }
@@ -437,7 +447,26 @@
       <div class="about-wrap">
         <div>
           <p class="lead">XYZ&sup2;-Lab is a research group at Beijing Jiaotong University working on low-level computer vision and computational photography. We are based in the School of Computer Science and Technology, with close collaborations with Peking University's Camera Intelligence group and the Beijing Academy of Artificial Intelligence.</p>
-          <p class="lead">The lab is led by Yakun Chang, a Tenured Associate Professor at BJTU. Before joining Beijing Jiaotong University, he was a Boya Postdoctoral Fellow at Peking University, working with Prof. Boxin Shi (Tenured Associate Professor). He received his Ph.D. degree from Xidian University, supervised by Prof. Cheolkon Jung.</p>
+          <p class="lead">The lab is led by Yakun Chang, a Tenured Associate Professor at Beijing Jiaotong University. His academic path before joining BJTU is summarized below.</p>
+          <div class="cv-block">
+            <div class="cv-title">Education &amp; Experience</div>
+            <ul class="cv-list">
+              <li>
+                <div class="cv-place">Beijing Jiaotong University <span class="cv-tag">Present</span></div>
+                <div class="cv-role">Tenured Associate Professor</div>
+              </li>
+              <li>
+                <div class="cv-place">Peking University</div>
+                <div class="cv-role">Boya Postdoctoral Fellow</div>
+                <div class="cv-advisor">Advisor: Prof. Boxin Shi, Tenured Associate Professor</div>
+              </li>
+              <li>
+                <div class="cv-place">Xidian University</div>
+                <div class="cv-role">Ph.D. in Engineering</div>
+                <div class="cv-advisor">Advisor: Prof. Cheolkon Jung</div>
+              </li>
+            </ul>
+          </div>
           <p class="lead">Our work has appeared in leading journals and conferences including IJCV, IEEE TIP, IEEE TMM, TCYB, CVPR, ECCV, ICCV and AAAI. We combine rigorous physical imaging models with data-driven methods to push the limits of what cameras can capture.</p>
           <p class="lead">The lab is always looking for curious, self-driven students. If you enjoy building things that see the world differently, we would like to hear from you.</p>
         </div>
