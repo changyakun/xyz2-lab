@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="XYZ^2-Lab at Beijing Jiaotong University — research in computational photography, spike vision, HDR/HFR imaging and image restoration.">
+  <meta name="description" content="XYZ^2-Lab at Beijing Jiaotong University — research in computational photography, computational imaging, HDR/HFR video and image restoration.">
   <title>XYZ&sup2;-Lab | Beijing Jiaotong University</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,7 +363,7 @@
           <h1>Welcome to <span>XYZ&sup2;-Lab</span></h1>
           <p class="tagline">We continuously explore new imaging methods to reveal information about the world that conventional imaging cannot see.</p>
           <div class="hero-tags">
-            <span>Spike Vision</span><span>HDR &amp; HFR Imaging</span><span>Image Restoration</span><span>Hybrid Cameras</span>
+            <span>Computational Imaging</span><span>HDR &amp; HFR Video</span><span>Image Restoration</span><span>Camera Systems</span>
           </div>
           <div class="hero-buttons">
             <a class="btn btn-primary" href="publications.html">Explore Publications
@@ -373,31 +373,63 @@
           </div>
         </div>
         <div class="hero-visual">
-          <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract illustration of spike streams and HDR imaging">
+          <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Futuristic camera eye combining AI, physics and human intelligence">
             <defs>
               <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
               <radialGradient id="glow"><stop stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lens"><stop stop-color="#0b1f33"/><stop offset=".65" stop-color="#123b5e"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".35"/></radialGradient>
+              <linearGradient id="brain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e0f2fe"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#93c5fd"/></marker>
             </defs>
-            <circle cx="215" cy="165" r="140" fill="url(#glow)"/>
-            <circle cx="215" cy="165" r="108" fill="none" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="4 8" opacity=".75"/>
-            <circle cx="215" cy="165" r="76" fill="none" stroke="#93c5fd" stroke-width="2" opacity=".75"/>
-            <circle cx="215" cy="165" r="40" fill="#0b1f33" stroke="#7dd3fc" stroke-width="2"/>
-            <circle cx="215" cy="165" r="20" fill="#2563eb" opacity=".85"/>
-            <circle cx="215" cy="165" r="7" fill="#e0f2fe"/>
-            <g stroke="#93c5fd" stroke-width="1" opacity=".55">
-              <path d="M215 57v-24M215 273v24M107 165H83M323 165h24M139 89l-17-17M291 241l17 17M139 241l-17 17M291 89l17-17"/>
+            <circle cx="210" cy="165" r="145" fill="url(#glow)"/>
+            <circle cx="210" cy="165" r="124" fill="none" stroke="url(#ring)" stroke-width="1.4" stroke-dasharray="3 8" opacity=".8"/>
+            <circle cx="210" cy="165" r="100" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="18 10 2 10" opacity=".5"/>
+
+            <!-- Incoming light: physics -->
+            <g stroke="#93c5fd" stroke-width="1.6" opacity=".75" marker-end="url(#arrow)">
+              <path d="M22 118 L152 148"/>
+              <path d="M18 165 L150 165"/>
+              <path d="M22 212 L152 182"/>
             </g>
-            <g fill="#7dd3fc">
-              <circle cx="96" cy="102" r="3"/><circle cx="118" cy="72" r="2"/><circle cx="80" cy="146" r="2.5"/>
-              <circle cx="334" cy="112" r="3"/><circle cx="356" cy="86" r="2"/><circle cx="370" cy="160" r="2.5"/>
-              <circle cx="120" cy="246" r="2.5"/><circle cx="92" cy="278" r="2"/><circle cx="330" cy="242" r="3"/><circle cx="360" cy="272" r="2"/>
+            <g fill="#7dd3fc" opacity=".9">
+              <circle cx="60" cy="118" r="2.5"/><circle cx="88" cy="105" r="2"/><circle cx="44" cy="200" r="2"/>
             </g>
-            <g fill="#bfdbfe" font-family="Roboto Mono, monospace" font-size="11" letter-spacing="2" opacity=".85">
-              <text x="28" y="48">SPIKE STREAM / 20 kHz</text>
-              <text x="243" y="310">HDR  RECONSTRUCTION</text>
+
+            <!-- Camera eye -->
+            <path d="M70 165 C120 95,300 95,350 165 C300 235,120 235,70 165 Z" fill="rgba(9,30,52,.65)" stroke="#7dd3fc" stroke-width="2"/>
+            <path d="M70 165 C120 95,300 95,350 165" fill="none" stroke="#38bdf8" stroke-width="1" opacity=".6"/>
+            <circle cx="210" cy="165" r="62" fill="none" stroke="#93c5fd" stroke-width="1.5" opacity=".9"/>
+            <circle cx="210" cy="165" r="48" fill="url(#lens)" stroke="#7dd3fc" stroke-width="1.5"/>
+            <circle cx="210" cy="165" r="30" fill="#0b1f33" stroke="#60a5fa" stroke-width="1"/>
+            <circle cx="210" cy="165" r="9" fill="#e0f2fe"/>
+
+            <!-- Human brain inside the iris -->
+            <path d="M186 158 c-8-12 3-24 14-19 c5-10 20-9 25 2 c11-3 19 8 13 18 c8 7 3 19-8 20 c-4 11-18 13-25 5 c-11 5-21-4-18-15 c-7-3-7-9-1-11 z" fill="none" stroke="url(#brain)" stroke-width="1.6" stroke-linejoin="round"/>
+            <g fill="none" stroke="#bfdbfe" stroke-width="1" opacity=".8">
+              <path d="M200 145 c6 4 6 10 1 14 c-5 4-4 10 2 13"/>
+              <path d="M219 143 c-5 5-4 11 2 15 c5 4 4 10-1 13"/>
+              <path d="M210 138 v36"/>
             </g>
+
+            <!-- AI neural network -->
+            <g stroke="#7dd3fc" stroke-width="1" opacity=".8">
+              <path d="M96 106 L124 88 M124 88 L154 110 M154 110 L134 132 M134 132 L102 134 M102 134 L96 106 M124 88 L134 132"/>
+            </g>
+            <g fill="#38bdf8">
+              <circle cx="96" cy="106" r="3"/><circle cx="124" cy="88" r="3.5"/><circle cx="154" cy="110" r="3"/><circle cx="134" cy="132" r="3"/><circle cx="102" cy="134" r="2.5"/>
+            </g>
+            <text x="78" y="82" fill="#bfdbfe" font-family="Roboto Mono, monospace" font-size="12" letter-spacing="2" opacity=".9">AI</text>
+            <text x="26" y="258" fill="#bfdbfe" font-family="Roboto Mono, monospace" font-size="11" letter-spacing="2" opacity=".85">PHYSICS</text>
+            <text x="112" y="258" fill="#7dd3fc" font-family="Georgia, serif" font-size="16" opacity=".9">λ</text>
+
+            <!-- Orbit particles -->
+            <g fill="#7dd3fc" opacity=".85">
+              <circle cx="336" cy="102" r="3"/><circle cx="358" cy="82" r="2"/><circle cx="372" cy="160" r="2.5"/>
+              <circle cx="120" cy="252" r="2.5"/><circle cx="92" cy="282" r="2"/><circle cx="332" cy="246" r="3"/><circle cx="362" cy="274" r="2"/>
+            </g>
+            <text x="238" y="312" fill="#bfdbfe" font-family="Roboto Mono, monospace" font-size="11" letter-spacing="2" opacity=".85">BEYOND VISIBLE</text>
           </svg>
-          <div class="float-badge"><b>20,000 Hz</b>Spike temporal resolution</div>
+          <div class="float-badge"><b>AI + Physics</b>Computational imaging</div>
         </div>
       </div>
       <div class="stats">
@@ -432,7 +464,7 @@
             <li><b>Phone</b><span class="mono">+86-10-51688616</span></li>
             <li><b>Email</b><span><a href="mailto:ykchang@bjtu.edu.cn">ykchang@bjtu.edu.cn</a></span></li>
             <li><b>Profile</b><span><a href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">BJTU faculty page</a></span></li>
-            <li><b>Scholar</b><span><a href="https://scholar.google.com/citations?user=qFW6Vd4AAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></li>
+            <li><b>Scholar</b><span><a href="https://scholar.google.com/citations?user=qFW6Vd4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></span></li>
           </ul>
         </div>
       </div>
