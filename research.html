@@ -193,6 +193,7 @@
       overflow: hidden; background: #0b1f33; border: 1px solid var(--line);
     }
     .theme-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .theme-video video.fit-contain { object-fit: contain; }
     .theme-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .theme-head .card-icon { width: 40px; height: 40px; margin-bottom: 0; flex: 0 0 auto; }
     .theme-head .card-icon svg { width: 21px; height: 21px; }
@@ -380,7 +381,7 @@
           <p>Exploiting asynchronous, microsecond-resolution spike streams for high-speed perception, reconstruction and stereo matching.</p>
         </div>
         <div class="card theme-card">
-          <div class="theme-video"><video autoplay muted loop playsinline preload="metadata" poster="assets/videos/hdr-hfr-imaging.jpg"><source src="assets/videos/hdr-hfr-imaging.mp4" type="video/mp4"></video></div>
+          <div class="theme-video"><video class="fit-contain" autoplay muted loop playsinline preload="metadata" poster="assets/videos/hdr-hfr-imaging.jpg"><source src="assets/videos/hdr-hfr-imaging.mp4" type="video/mp4"></video></div>
           <div class="theme-head"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></div><h3>HDR &amp; HFR Imaging</h3></div>
           <p>High-frame-rate, high-dynamic-range video from hybrid spike-RGB cameras, rolling mixed-bit spikings and rotating optical filters.</p>
         </div>
