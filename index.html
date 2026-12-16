@@ -159,13 +159,25 @@
     .hero-spike-bg {
       position: absolute; z-index: 0; width: 122%; height: 122%; left: -11%; top: -11%;
       border-radius: 50%; overflow: hidden; opacity: .92; pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.8) 68%, transparent 88%);
-      mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.8) 68%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 46%, rgba(0,0,0,.85) 66%, rgba(0,0,0,.25) 84%, transparent 96%);
+      mask-image: radial-gradient(ellipse at center, #000 46%, rgba(0,0,0,.85) 66%, rgba(0,0,0,.25) 84%, transparent 96%);
     }
-    .hero-spike-bg video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.3) contrast(1.02); }
+    /* Blurred halo showing through where the sharp frame fades out */
+    .hero-spike-bg::before {
+      content: ""; position: absolute; inset: -8%;
+      background: url("assets/img/spike-bg-poster.jpg") center / cover no-repeat;
+      filter: grayscale(1) brightness(1.25) blur(16px);
+      opacity: .8;
+    }
+    .hero-spike-bg video {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(1) brightness(1.3) contrast(1.02);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 50%, rgba(0,0,0,.75) 66%, transparent 86%);
+      mask-image: radial-gradient(ellipse at center, #000 50%, rgba(0,0,0,.75) 66%, transparent 86%);
+    }
     .hero-spike-bg::after {
       content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 46%, rgba(63,90,125,.12), rgba(5,14,26,.34) 85%);
+      background: radial-gradient(circle at 50% 46%, rgba(63,90,125,.12), rgba(5,14,26,.26) 88%);
     }
     .hero-visual > svg {
       position: relative; z-index: 1; width: 100%; max-width: 420px;
