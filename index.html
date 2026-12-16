@@ -187,16 +187,17 @@
     }
     .hero-visual > svg {
       position: relative; z-index: 1; width: 100%; max-width: 420px;
+      transform-origin: 50% 50%;
       animation: eye-breathe 7s ease-in-out infinite;
     }
     @keyframes eye-breathe {
-      0%, 100% { opacity: .5;  filter: drop-shadow(0 0 4px rgba(147,176,208,.14)) drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
-      50%      { opacity: .8;  filter: drop-shadow(0 0 14px rgba(169,196,224,.38)) drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
+      0%, 100% { opacity: .5;  transform: scale(.97);  filter: drop-shadow(0 0 4px rgba(147,176,208,.14)) drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
+      50%      { opacity: .8;  transform: scale(1.03); filter: drop-shadow(0 0 14px rgba(169,196,224,.38)) drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
     }
     .hero-visual .pupil { animation: pupil-twinkle 4.6s ease-in-out infinite; }
     @keyframes pupil-twinkle { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
     @media (prefers-reduced-motion: reduce) {
-      .hero-visual > svg { animation: none; opacity: .6; }
+      .hero-visual > svg { animation: none; opacity: .6; transform: none; }
       .hero-visual .pupil { animation: none; }
     }
     .float-badge {
