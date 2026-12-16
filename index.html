@@ -158,27 +158,28 @@
     /* Live spike-camera capture sitting behind the camera-eye mark */
     .hero-spike-bg {
       position: absolute; z-index: 0; width: 122%; height: 122%; left: -11%; top: -11%;
-      border-radius: 50%; overflow: hidden; opacity: .62; pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 34%, rgba(0,0,0,.82) 58%, transparent 80%);
-      mask-image: radial-gradient(ellipse at center, #000 34%, rgba(0,0,0,.82) 58%, transparent 80%);
+      border-radius: 50%; overflow: hidden; opacity: .92; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.8) 68%, transparent 88%);
+      mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.8) 68%, transparent 88%);
     }
-    .hero-spike-bg video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+    .hero-spike-bg video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.3) contrast(1.02); }
     .hero-spike-bg::after {
       content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 46%, rgba(63,90,125,.30), rgba(5,14,26,.78) 80%);
+      background: radial-gradient(circle at 50% 46%, rgba(63,90,125,.12), rgba(5,14,26,.34) 85%);
     }
     .hero-visual > svg {
       position: relative; z-index: 1; width: 100%; max-width: 420px;
       animation: eye-breathe 7s ease-in-out infinite;
     }
     @keyframes eye-breathe {
-      0%, 100% { opacity: .76; filter: drop-shadow(0 0 5px rgba(147,176,208,.20)) drop-shadow(0 18px 30px rgba(0,0,0,.3)); }
-      50%      { opacity: 1;   filter: drop-shadow(0 0 19px rgba(169,196,224,.55)) drop-shadow(0 18px 30px rgba(0,0,0,.3)); }
+      0%, 100% { opacity: .5;  filter: drop-shadow(0 0 4px rgba(147,176,208,.14)) drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
+      50%      { opacity: .8;  filter: drop-shadow(0 0 14px rgba(169,196,224,.38)) drop-shadow(0 18px 30px rgba(0,0,0,.2)); }
     }
     .hero-visual .pupil { animation: pupil-twinkle 4.6s ease-in-out infinite; }
-    @keyframes pupil-twinkle { 0%, 100% { opacity: .68; } 50% { opacity: 1; } }
+    @keyframes pupil-twinkle { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
     @media (prefers-reduced-motion: reduce) {
-      .hero-visual > svg, .hero-visual .pupil { animation: none; }
+      .hero-visual > svg { animation: none; opacity: .6; }
+      .hero-visual .pupil { animation: none; }
     }
     .float-badge {
       position: absolute; z-index: 2; right: 4%; top: 8%; background: rgba(15, 23, 42, .72);
@@ -443,7 +444,7 @@
           <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Futuristic camera eye combining AI, physics and human intelligence">
             <defs>
               <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c2d8ee"/><stop offset="1" stop-color="#a9c4e0"/></linearGradient>
-              <radialGradient id="shade"><stop stop-color="#040d18" stop-opacity=".55"/><stop offset=".68" stop-color="#040d18" stop-opacity=".3"/><stop offset="1" stop-color="#040d18" stop-opacity="0"/></radialGradient>
+              <radialGradient id="shade"><stop stop-color="#040d18" stop-opacity=".22"/><stop offset=".68" stop-color="#040d18" stop-opacity=".1"/><stop offset="1" stop-color="#040d18" stop-opacity="0"/></radialGradient>
               <radialGradient id="glow"><stop stop-color="#5b7ba0" stop-opacity=".45"/><stop offset="1" stop-color="#5b7ba0" stop-opacity="0"/></radialGradient>
               <radialGradient id="lens"><stop stop-color="#0b1f33"/><stop offset=".65" stop-color="#163c60"/><stop offset="1" stop-color="#a9c4e0" stop-opacity=".35"/></radialGradient>
               <linearGradient id="brain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2f8ff"/><stop offset="1" stop-color="#c2d8ee"/></linearGradient>
