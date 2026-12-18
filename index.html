@@ -145,7 +145,24 @@
       border: 1px solid rgba(169, 196, 224, .35); color: #dde6f2; border-radius: 999px;
       padding: 6px 14px; font-size: 12px; letter-spacing: .4px;
     }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    /* Visitor likes & page views */
+    .hero-stats { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+    .stat-like, .stat-views {
+      display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 15px;
+      border: 1px solid rgba(169,196,224,.35); border-radius: 8px;
+      background: rgba(255,255,255,.03); color: #dde6f2; font-size: 13px; font-weight: 600;
+    }
+    .stat-like { cursor: pointer; font-family: inherit; transition: all .25s ease; }
+    .stat-like:hover:not(:disabled) { border-color: #a9c4e0; transform: translateY(-2px); }
+    .stat-like:disabled { cursor: default; }
+    .stat-like svg, .stat-views svg { width: 17px; height: 17px; fill: none; stroke: #a9c4e0; stroke-width: 1.8; flex: none; }
+    .stat-like.liked { border-color: rgba(232,105,125,.55); }
+    .stat-like.liked svg { fill: #e8697d; stroke: #e8697d; }
+    .stat-like.just-liked svg { animation: heart-pop .55s ease; }
+    @keyframes heart-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+    .stat-views .stat-label { color: #a9c4e0; font-weight: 500; }
+    @media (prefers-reduced-motion: reduce) { .stat-like.just-liked svg { animation: none; } }
     .btn {
       display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
       border-radius: 8px; font-weight: 700; font-size: 14px; transition: all .25s ease;
@@ -355,6 +372,7 @@
       .hero-grid, .about-wrap, .contact-wrap { grid-template-columns: 1fr; }
       .hero h1 { font-size: clamp(36px, 7vw, 56px); }
       .hero-visual { display: none; }
+      .hero-stats { margin-left: 0; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
@@ -452,6 +470,16 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn btn-ghost" href="https://faculty.bjtu.edu.cn/10152/" target="_blank" rel="noopener">PI Profile</a>
+            <div class="hero-stats">
+              <button class="stat-like" id="likeBtn" type="button" aria-label="Like this lab" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" stroke-linejoin="round"/></svg>
+                <span id="likeCount">0</span>
+              </button>
+              <div class="stat-views" title="Page views">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="viewCount">&mdash;</span> <span class="stat-label">views</span>
+              </div>
+            </div>
           </div>
         </div>
         <div class="hero-visual">
@@ -639,6 +667,52 @@
   }
   window.addEventListener('scroll', reveal, { passive: true });
   reveal();
+
+  /* Likes & page views (shared public counter, no login required) */
+  var COUNTER = 'https://abacus.jasoncameron.dev';
+  var NS = 'xyz2-lab.changyakun.github.io';
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var viewCount = document.getElementById('viewCount');
+  var LIKED_KEY = 'xyz2lab-liked';
+
+  function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+  // Record this visit once and display the running total.
+  fetch(COUNTER + '/hit/' + NS + '/home-views')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('view count failed')); })
+    .then(function (d) { viewCount.textContent = fmtNum(d.value); })
+    .catch(function () { viewCount.textContent = '\u2014'; });
+
+  // Read likes without incrementing.
+  fetch(COUNTER + '/get/' + NS + '/home-likes')
+    .then(function (r) {
+      if (r.status === 404) return { value: 0 };
+      return r.ok ? r.json() : Promise.reject(new Error('like count failed'));
+    })
+    .then(function (d) { likeCount.textContent = fmtNum(d.value); })
+    .catch(function () { likeCount.textContent = '\u2014'; });
+
+  var liked = localStorage.getItem(LIKED_KEY) === '1';
+  if (liked && likeBtn) {
+    likeBtn.classList.add('liked');
+    likeBtn.setAttribute('aria-pressed', 'true');
+  }
+  if (likeBtn) likeBtn.addEventListener('click', function () {
+    if (liked || likeBtn.disabled) return;
+    likeBtn.disabled = true;
+    fetch(COUNTER + '/hit/' + NS + '/home-likes')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('like failed')); })
+      .then(function (d) {
+        likeCount.textContent = fmtNum(d.value);
+        liked = true;
+        localStorage.setItem(LIKED_KEY, '1');
+        likeBtn.classList.add('liked', 'just-liked');
+        likeBtn.setAttribute('aria-pressed', 'true');
+        setTimeout(function () { likeBtn.classList.remove('just-liked'); }, 600);
+      })
+      .catch(function () { likeBtn.disabled = false; });
+  });
 })();
 </script>
 </body>
