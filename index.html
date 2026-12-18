@@ -678,10 +678,33 @@
 
   function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
 
-  // Record this visit once and display the running total.
-  fetch(COUNTER + '/hit/' + NS + '/home-views')
+  // Count at most one view per visitor within a 1-hour window.
+  var VIEW_KEY = 'xyz2lab-view-ts';
+  var VIEW_WINDOW = 60 * 60 * 1000; // 1 hour
+  var lastView = Number(localStorage.getItem(VIEW_KEY) || 0);
+  var shouldCount = !lastView || Date.now() - lastView >= VIEW_WINDOW;
+
+  function readViews() {
+    return fetch(COUNTER + '/get/' + NS + '/home-views')
+      .then(function (r) {
+        if (r.status === 404) {
+          return { ok: true, json: function () { return Promise.resolve({ value: 0 }); } };
+        }
+        return r;
+      });
+  }
+
+  var viewReq = shouldCount
+    ? fetch(COUNTER + '/hit/' + NS + '/home-views')
+    : readViews();
+  viewReq
     .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('view count failed')); })
-    .then(function (d) { viewCount.textContent = fmtNum(d.value); })
+    .then(function (d) {
+      viewCount.textContent = fmtNum(d.value);
+      if (shouldCount) {
+        try { localStorage.setItem(VIEW_KEY, String(Date.now())); } catch (e) {}
+      }
+    })
     .catch(function () { viewCount.textContent = '\u2014'; });
 
   // Read likes without incrementing.
