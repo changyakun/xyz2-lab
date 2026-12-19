@@ -387,6 +387,32 @@
       .project { grid-template-columns: 1fr; gap: 4px; }
       .brand-sub { display: none; }
     }
+
+    /* Visitor log console */
+    .visitor-console { border-top: 1px solid var(--line); }
+    .visitor-box { max-width: 620px; margin: 0 auto; background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 16px; padding: 34px; box-shadow: var(--shadow); }
+    .visitor-box h3 { margin: 0 0 6px; color: var(--text-strong); font-size: 20px; }
+    .visitor-box .hint { margin: 0 0 22px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+    .visitor-login-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .visitor-login input {
+      flex: 1 1 180px; min-width: 0; height: 42px; padding: 0 14px;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: var(--bg); color: var(--text-strong); font-size: 14px; font-family: inherit;
+    }
+    .visitor-login input:focus { outline: none; border-color: var(--accent); }
+    .visitor-err { color: #b45369; font-size: 13px; margin: 10px 0 0; min-height: 18px; }
+    .visitor-view { display: none; margin-top: 8px; }
+    .visitor-console.unlocked .visitor-login { display: none; }
+    .visitor-console.unlocked .visitor-view { display: block; }
+    .visitor-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 13px; color: var(--text-muted); }
+    .visitor-toolbar b { color: var(--text-strong); }
+    .visitor-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .visitor-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .visitor-table th, .visitor-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .visitor-table th { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+    .visitor-table tr:last-child td { border-bottom: none; }
+    .visitor-table td { color: var(--text-muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -603,6 +629,36 @@
     </div>
   </section>
 
+  <!-- Visitor log -->
+  <section class="visitor-console soft reveal" id="visitorConsole">
+    <div class="container">
+      <div class="visitor-box">
+        <h3>Visitor Log</h3>
+        <p class="hint">Sign in to view and export the visitor access records collected on this device.</p>
+        <div class="visitor-login">
+          <form class="visitor-login-row" id="visitorLoginForm" onsubmit="return false;">
+            <input id="visitorUser" type="text" placeholder="Username" autocomplete="username" aria-label="Username">
+            <input id="visitorPass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+            <button id="visitorLoginBtn" class="btn btn-primary btn-sm" type="button">Sign in</button>
+          </form>
+          <p class="visitor-err" id="visitorErr"></p>
+        </div>
+        <div class="visitor-view">
+          <div class="visitor-toolbar">
+            <span><b id="visitorCount">0</b> records on this device</span>
+            <button id="visitorExport" class="btn btn-ghost btn-sm" type="button">Download CSV</button>
+          </div>
+          <div class="visitor-table-wrap">
+            <table class="visitor-table">
+              <thead><tr><th>Time</th><th>IP</th><th>Page</th><th>User Agent</th></tr></thead>
+              <tbody id="visitorRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="container footer-inner">
       <div><strong>XYZ&sup2;-Lab</strong> &middot; Beijing Jiaotong University &middot; &copy; 2026</div>
@@ -738,5 +794,6 @@
   });
 })();
 </script>
+<script src="assets/js/visitor-log.js"></script>
 </body>
 </html>
