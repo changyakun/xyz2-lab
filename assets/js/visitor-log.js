@@ -30,6 +30,30 @@
       .catch(function () { return 'unknown'; });
   }
 
+  // City-level geolocation only (country / region / city), no coordinates.
+  function getCity(ip) {
+    function fromWhois(r) {
+      return r.json().then(function (d) {
+        if (!d || !d.success) return '';
+        return [d.country, d.region, d.city].filter(Boolean).join(' ');
+      });
+    }
+    function fromIpip(r) {
+      return r.json().then(function (d) {
+        var loc = d && d.data && d.data.location;
+        return Array.isArray(loc) ? loc.slice(0, 3).filter(Boolean).join(' ') : '';
+      });
+    }
+    if (!ip || ip === 'unknown') return Promise.resolve('');
+    return fetch('https://ipwho.is/' + encodeURIComponent(ip), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? fromWhois(r) : Promise.reject(new Error('ipwho')); })
+      .catch(function () {
+        return fetch('https://myip.ipip.net/json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? fromIpip(r) : Promise.reject(new Error('ipip')); });
+      })
+      .catch(function () { return ''; });
+  }
+
   function loadLog() {
     try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); }
     catch (e) { return []; }
@@ -41,23 +65,29 @@
   var page = location.pathname.split('/').pop() || 'index.html';
 
   getPublicIP().then(function (ip) {
-    var rec = { time: nowText(), ip: ip, page: page, ua: navigator.userAgent.slice(0, 150) };
-    var list = loadLog();
-    list.push(rec);
-    saveLog(list);
+    return getCity(ip).then(function (location) {
+      var rec = {
+        time: nowText(), ip: ip, location: location, page: page,
+        ua: navigator.userAgent.slice(0, 150)
+      };
+      var list = loadLog();
+      list.push(rec);
+      saveLog(list);
 
-    var last = Number(localStorage.getItem(TS_KEY) || 0);
-    if (Date.now() - last >= THROTTLE) {
-      var body = new FormData();
-      body.append('_subject', 'XYZ2-Lab visitor ' + ip + ' @ ' + rec.time);
-      body.append('Time', rec.time);
-      body.append('Visitor IP', ip);
-      body.append('Page', rec.page);
-      body.append('User Agent', rec.ua);
-      fetch(FORM, { method: 'POST', body: body })
-        .then(function () { localStorage.setItem(TS_KEY, String(Date.now())); })
-        .catch(function () {});
-    }
+      var last = Number(localStorage.getItem(TS_KEY) || 0);
+      if (Date.now() - last >= THROTTLE) {
+        var body = new FormData();
+        body.append('_subject', 'XYZ2-Lab visitor ' + ip + ' @ ' + rec.time);
+        body.append('Time', rec.time);
+        body.append('Visitor IP', ip);
+        body.append('Location', location || 'unknown');
+        body.append('Page', rec.page);
+        body.append('User Agent', rec.ua);
+        fetch(FORM, { method: 'POST', body: body })
+          .then(function () { localStorage.setItem(TS_KEY, String(Date.now())); })
+          .catch(function () {});
+      }
+    });
   }).catch(function () {});
 
   function initConsole() {
@@ -79,7 +109,7 @@
       if (!list.length) {
         var tr0 = document.createElement('tr');
         var td0 = document.createElement('td');
-        td0.colSpan = 4;
+        td0.colSpan = 5;
         td0.textContent = 'No records yet.';
         tr0.appendChild(td0);
         tbody.appendChild(tr0);
@@ -87,7 +117,7 @@
       }
       list.forEach(function (r) {
         var tr = document.createElement('tr');
-        [r.time, r.ip, r.page, r.ua].forEach(function (v) {
+        [r.time, r.ip, r.location || '\u2014', r.page, r.ua].forEach(function (v) {
           var td = document.createElement('td');
           td.textContent = v || '';
           tr.appendChild(td);
@@ -110,10 +140,10 @@
 
     exp.addEventListener('click', function () {
       var list = loadLog().slice().reverse();
-      var lines = ['Time,IP,Page,User Agent'];
+      var lines = ['Time,IP,Location,Page,User Agent'];
       list.forEach(function (r) {
         function q(s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; }
-        lines.push([q(r.time), q(r.ip), q(r.page), q(r.ua)].join(','));
+        lines.push([q(r.time), q(r.ip), q(r.location), q(r.page), q(r.ua)].join(','));
       });
       var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       var url = URL.createObjectURL(blob);
