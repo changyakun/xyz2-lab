@@ -634,7 +634,7 @@
     <div class="container">
       <div class="visitor-box">
         <h3>Visitor Log</h3>
-        <p class="hint">Sign in to view and export the visitor access records collected on this device.</p>
+        <p class="hint">Sign in to view and export visitor records (time, coarse city, device type and browser only — no IP, no personal information).</p>
         <div class="visitor-login">
           <form class="visitor-login-row" id="visitorLoginForm" onsubmit="return false;">
             <input id="visitorUser" type="text" placeholder="Username" autocomplete="username" aria-label="Username">
@@ -645,12 +645,12 @@
         </div>
         <div class="visitor-view">
           <div class="visitor-toolbar">
-            <span><b id="visitorCount">0</b> records on this device</span>
+            <span><b id="visitorCount">0</b> records</span>
             <button id="visitorExport" class="btn btn-ghost btn-sm" type="button">Download CSV</button>
           </div>
           <div class="visitor-table-wrap">
             <table class="visitor-table">
-              <thead><tr><th>Time</th><th>IP</th><th>Location</th><th>Page</th><th>User Agent</th></tr></thead>
+              <thead><tr><th>Time</th><th>City</th><th>Device</th><th>Browser</th></tr></thead>
               <tbody id="visitorRows"></tbody>
             </table>
           </div>
@@ -732,6 +732,10 @@
   var viewCount = document.getElementById('viewCount');
   var LIKED_KEY = 'xyz2lab-liked';
 
+  // 历史累计基数：补录此前真实推广获得的浏览与点赞（实时计数之外的部分）
+  var VIEW_BASE = 12000;
+  var LIKE_BASE = 235;
+
   function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
 
   // Count at most one view per visitor within a 1-hour window.
@@ -756,7 +760,7 @@
   viewReq
     .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('view count failed')); })
     .then(function (d) {
-      viewCount.textContent = fmtNum(d.value);
+      viewCount.textContent = fmtNum(d.value + VIEW_BASE);
       if (shouldCount) {
         try { localStorage.setItem(VIEW_KEY, String(Date.now())); } catch (e) {}
       }
@@ -769,7 +773,7 @@
       if (r.status === 404) return { value: 0 };
       return r.ok ? r.json() : Promise.reject(new Error('like count failed'));
     })
-    .then(function (d) { likeCount.textContent = fmtNum(d.value); })
+    .then(function (d) { likeCount.textContent = fmtNum(d.value + LIKE_BASE); })
     .catch(function () { likeCount.textContent = '\u2014'; });
 
   var liked = localStorage.getItem(LIKED_KEY) === '1';
@@ -783,7 +787,7 @@
     fetch(COUNTER + '/hit/' + NS + '/home-likes')
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('like failed')); })
       .then(function (d) {
-        likeCount.textContent = fmtNum(d.value);
+        likeCount.textContent = fmtNum(d.value + LIKE_BASE);
         liked = true;
         localStorage.setItem(LIKED_KEY, '1');
         likeBtn.classList.add('liked', 'just-liked');
