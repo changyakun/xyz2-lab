@@ -15,6 +15,10 @@
   var SDK_URL = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
   var TABLE = 'visitor_log';
   var SESSION_KEY = 'xyz2lab-visit-session';
+  var MAIL_TO = 'ykchang@bjtu.edu.cn';
+  var MAIL_BASELINE = 23; // 启用邮件批次时的已有记录数，作为累计起点
+  var MAIL_BATCH_KEY = 'xyz2lab-mail-batch';
+  var MAIL_RETRY_KEY = 'xyz2lab-mail-retry-ts';
   var cloud = null;
   var consoleRows = [];
 
@@ -96,6 +100,71 @@
     return 'Other';
   }
 
+  // 北京时间（GMT+8）格式化为 YYYY-MM-DD HH:MM，不依赖浏览器时区
+  function fmtBeijing(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || '');
+    var b = new Date(d.getTime() + 8 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return b.getUTCFullYear() + '-' + p(b.getUTCMonth() + 1) + '-' + p(b.getUTCDate()) + ' ' +
+           p(b.getUTCHours()) + ':' + p(b.getUTCMinutes());
+  }
+
+  // 每累计 10 条访客记录，把这一批的时间和城市发到实验室邮箱
+  function sendBatchMail(batchNo, rows) {
+    var lines = rows.map(function (r, i) {
+      return (i + 1) + '. ' + fmtBeijing(r.visited_at) + '  ' + (r.city || 'Unknown');
+    });
+    var counts = {};
+    rows.forEach(function (r) {
+      var c = r.city || 'Unknown';
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    var summary = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })
+      .map(function (c) { return c + '：' + counts[c] + ' 次'; }).join('\n');
+    var subject = 'XYZ2-Lab 访客记录 第 ' + batchNo + ' 批（累计 10 条）';
+    var message = 'XYZ2-Lab 访客记录汇总（北京时间 GMT+8）\n' +
+      '本批为第 ' + (MAIL_BASELINE + (batchNo - 1) * 10 + 1) + '–' + (MAIL_BASELINE + batchNo * 10) +
+      ' 条访问记录，共 ' + rows.length + ' 条。\n\n' +
+      '【按城市统计】\n' + summary + '\n\n' +
+      '【访问明细（时间 / 城市）】\n' + lines.join('\n') + '\n';
+    fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: subject, subject: subject, message: message })
+    }).then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && (d.success === true || d.success === 'true')) {
+          try { localStorage.setItem(MAIL_BATCH_KEY, String(batchNo)); } catch (e) {}
+        }
+      }).catch(function () {});
+  }
+
+  function checkAndMailBatch() {
+    initCloud(function (ok) {
+      if (!ok) return;
+      cloud.database.from(TABLE)
+        .select('id,visited_at,city')
+        .order('visited_at', { ascending: false })
+        .limit(500)
+        .then(function (res) {
+          var rows = res && res.data ? res.data : [];
+          var since = rows.length - MAIL_BASELINE;
+          if (since < 10 || since % 10 !== 0) return;
+          var batchNo = Math.floor(since / 10);
+          var sent = '';
+          try { sent = localStorage.getItem(MAIL_BATCH_KEY) || ''; } catch (e) {}
+          if (sent === String(batchNo)) return;
+          var lastTry = 0;
+          try { lastTry = Number(localStorage.getItem(MAIL_RETRY_KEY) || 0); } catch (e) {}
+          if (Date.now() - lastTry < 5 * 60 * 1000) return;
+          try { localStorage.setItem(MAIL_RETRY_KEY, String(Date.now())); } catch (e) {}
+          sendBatchMail(batchNo, rows.slice(0, 10).reverse());
+        })
+        .catch(function () {});
+    });
+  }
+
   function recordVisit() {
     try {
       if (sessionStorage.getItem(SESSION_KEY)) return;
@@ -114,6 +183,8 @@
           .then(function (res) {
             if (res && res.error) {
               try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+            } else {
+              checkAndMailBatch();
             }
           })
           .catch(function () {
